@@ -27,7 +27,7 @@ export default function HomePage() {
             outings within about an hour).
           </p>
           <div className="mt-8">
-            <SignupForm />
+            <SignupForm formLocation="homepage" />
           </div>
         </div>
       </section>

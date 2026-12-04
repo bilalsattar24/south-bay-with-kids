@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SITE_LINKS } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -11,21 +12,13 @@ export function SiteFooter() {
         </p>
         <nav aria-label="Footer" className="mt-5">
           <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-            <li>
-              <Link href="/" className="text-ink-soft hover:text-ink">
-                Home
-              </Link>
-            </li>
-            <li>
-              <Link href="/archive" className="text-ink-soft hover:text-ink">
-                Archive
-              </Link>
-            </li>
-            <li>
-              <Link href="/about" className="text-ink-soft hover:text-ink">
-                About
-              </Link>
-            </li>
+            {SITE_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="text-ink-soft hover:text-ink">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
       </div>

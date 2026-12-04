@@ -1,7 +1,14 @@
 "use client";
 
+import { sendGAEvent } from "@next/third-parties/google";
 import Script from "next/script";
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import {
+  isBeehiivSignupSuccess,
+  noteSignup,
+  signUpParams,
+  type FormLocation,
+} from "@/lib/analytics";
 
 const BEEHIIV_FORM_ID = "79e8c1ec-daf4-4a78-918f-c5aa238e2422";
 const BEEHIIV_LOADER_SRC =
@@ -9,8 +16,18 @@ const BEEHIIV_LOADER_SRC =
 const BEEHIIV_SUBSCRIBE_URL =
   "https://south-bay-with-kids.beehiiv.com/subscribe";
 
-export function SignupForm() {
+export function SignupForm({ formLocation }: { formLocation: FormLocation }) {
   const hostRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function onMessage(event: MessageEvent) {
+      if (!isBeehiivSignupSuccess(event.origin, event.data)) return;
+      if (!noteSignup(formLocation)) return;
+      sendGAEvent("event", "sign_up", signUpParams(formLocation));
+    }
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [formLocation]);
 
   useLayoutEffect(() => {
     const host = hostRef.current;
@@ -30,7 +47,7 @@ export function SignupForm() {
   }, []);
 
   return (
-    <div>
+    <div data-form-location={formLocation}>
       <div ref={hostRef} className="min-h-14" />
       <Script src={BEEHIIV_LOADER_SRC} strategy="afterInteractive" />
       <noscript>
