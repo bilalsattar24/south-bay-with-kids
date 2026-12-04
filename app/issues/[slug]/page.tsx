@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { NewsletterSignup } from "@/components/directory/NewsletterSignup";
 import { PickCard } from "@/components/PickCard";
 import {
   getIssue,
@@ -68,7 +69,11 @@ export default async function IssuePage({ params }: IssuePageProps) {
         );
       })}
 
-      <p className="mt-12 text-sm text-ink-soft">
+      <div className="mt-12">
+        <NewsletterSignup formLocation="issue" />
+      </div>
+
+      <p className="mt-8 text-sm text-ink-soft">
         <Link href="/archive" className="text-clay hover:text-clay-deep">
           All issues
         </Link>

@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { OfficialEventLink } from "@/components/OfficialEventLink";
+import { findListingForPlace } from "@/lib/directory/match";
+import { getDirectory } from "@/lib/directory/load";
 import { SECTION_LABELS, type EventPick } from "@/lib/issues";
 
 function formatEstimate(pick: EventPick) {
@@ -30,10 +33,54 @@ function Row({
   );
 }
 
+function AddressWithDirectory({
+  address,
+  venueName,
+  directory,
+}: {
+  address: string;
+  venueName?: string | null;
+  directory: { href: string; name: string } | null;
+}) {
+  if (!directory) return address;
+  const candidates = [venueName, directory.name].filter(
+    (value): value is string => Boolean(value && address.includes(value)),
+  );
+  const phrase = candidates.sort((a, b) => b.length - a.length)[0];
+  if (!phrase) {
+    return (
+      <>
+        {address}{" "}
+        <Link href={directory.href} className="text-clay hover:text-clay-deep">
+          Directory listing
+        </Link>
+      </>
+    );
+  }
+  const index = address.indexOf(phrase);
+  return (
+    <>
+      {address.slice(0, index)}
+      <Link
+        href={directory.href}
+        className="text-clay underline decoration-clay/70 underline-offset-2 hover:text-clay-deep"
+      >
+        {phrase}
+      </Link>
+      {address.slice(index + phrase.length)}
+    </>
+  );
+}
+
 export function PickCard({ pick }: { pick: EventPick }) {
   const estimate = formatEstimate(pick);
   const kind = costKindLabel(pick);
   const showCost = estimate !== null || pick.cost_math || kind;
+  const match = findListingForPlace(getDirectory().listings, {
+    venueName: pick.venue_name,
+    address: pick.address,
+  });
+  const directory = match ? { href: match.path, name: match.name } : null;
 
   return (
     <article className="rounded-2xl border border-line bg-white/70 px-5 py-6">
@@ -61,7 +108,22 @@ export function PickCard({ pick }: { pick: EventPick }) {
       <dl className="mt-5 space-y-4">
         {pick.when ? <Row label="When">{pick.when}</Row> : null}
         {pick.city ? <Row label="City">{pick.city}</Row> : null}
-        {pick.address ? <Row label="Address">{pick.address}</Row> : null}
+        {pick.address ? (
+          <Row label="Address">
+            <AddressWithDirectory
+              address={pick.address}
+              venueName={pick.venue_name}
+              directory={directory}
+            />
+          </Row>
+        ) : null}
+        {directory && !pick.address ? (
+          <Row label="Place">
+            <Link href={directory.href} className="text-clay hover:text-clay-deep">
+              {directory.name}
+            </Link>
+          </Row>
+        ) : null}
         {showCost ? (
           <Row label="Cost">
             <span className="block">
