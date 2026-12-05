@@ -28,3 +28,34 @@ body {
   background: var(--color-clay-soft);
   color: var(--color-ink);
 }
+
+/*
+  Beehiiv's inline form clips "Enter your email" until the iframe is about
+  440px wide. Lay it out at 460px and scale it into the column, with that
+  height reserved so the page does not jump when the iframe finishes loading.
+*/
+.signup-slot {
+  container-type: inline-size;
+}
+
+.signup-slot-box {
+  min-height: 291px;
+}
+
+.signup-embed {
+  width: 100%;
+}
+
+@container (max-width: 459px) {
+  .signup-slot-box {
+    height: calc(291px * 100cqi / 460px);
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .signup-embed {
+    width: 460px;
+    transform: scale(calc(100cqi / 460px));
+    transform-origin: top left;
+  }
+}

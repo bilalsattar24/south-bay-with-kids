@@ -6,6 +6,7 @@ export const FORM_LOCATIONS = [
   "directory_index",
   "directory_category",
   "directory_listing",
+  "subscribe",
 ] as const;
 
 export type FormLocation = (typeof FORM_LOCATIONS)[number];
