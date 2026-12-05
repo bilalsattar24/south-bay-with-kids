@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const directory = getDirectory();
   const pages: MetadataRoute.Sitemap = [
     { url: absoluteUrl("/"), changeFrequency: "weekly", priority: 1 },
+    { url: absoluteUrl("/subscribe"), changeFrequency: "weekly", priority: 0.8 },
     { url: absoluteUrl("/directory"), changeFrequency: "weekly", priority: 0.9 },
     { url: absoluteUrl("/archive"), changeFrequency: "weekly", priority: 0.6 },
     { url: absoluteUrl("/about"), changeFrequency: "yearly", priority: 0.4 },

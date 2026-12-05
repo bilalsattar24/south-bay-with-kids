@@ -204,6 +204,7 @@ describe("sitemap", () => {
   it("includes every active directory URL and skips nothing in the seed", () => {
     const urls = sitemap().map((entry) => entry.url);
     expect(urls).toContain("https://www.southbaywithkids.com/directory");
+    expect(urls).toContain("https://www.southbaywithkids.com/subscribe");
     for (const category of directory.categories) {
       expect(urls).toContain(`https://www.southbaywithkids.com/directory/${category.slug}`);
     }
@@ -223,6 +224,7 @@ describe("analytics events", () => {
       "directory_index",
       "directory_category",
       "directory_listing",
+      "subscribe",
     ]);
     expect(signUpParams("directory_listing")).toEqual({
       method: "beehiiv",
