@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { Fraunces, Source_Sans_3 } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
+import { MetaPixel } from "@/components/MetaPixel";
 import { GA_MEASUREMENT_ID } from "@/lib/analytics";
+import { metaPixelId } from "@/lib/meta-pixel";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -35,14 +35,15 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const pixelId = metaPixelId();
+
   return (
     <html lang="en" className={`${fraunces.variable} ${sourceSans.variable}`}>
       <body className="min-h-screen font-sans antialiased">
-        <SiteHeader />
         {children}
-        <SiteFooter />
         <Analytics />
         <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />
+        {pixelId ? <MetaPixel pixelId={pixelId} /> : null}
       </body>
     </html>
   );
