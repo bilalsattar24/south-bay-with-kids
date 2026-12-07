@@ -17,7 +17,11 @@ export function metaSignupParams(formLocation: FormLocation) {
   } as const;
 }
 
-/** Standard Meta base snippet: defines fbq, inits the pixel, fires PageView. */
+/**
+ * Standard Meta base snippet: defines fbq, inits the pixel, fires PageView.
+ * The guard makes a second run (React can execute an SSR script again on
+ * hydrate) a no-op, so a hard load sends one PageView.
+ */
 export function metaPixelBootstrap(pixelId: string): string {
   return `!function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -27,8 +31,9 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
+if(!window.__sbwkMetaPixel){window.__sbwkMetaPixel=1;
 fbq('init', '${pixelId}');
-fbq('track', 'PageView');`;
+fbq('track', 'PageView');}`;
 }
 
 type Fbq = ((...args: ["track", string, Record<string, string>?] | ["init", string]) => void) & {

@@ -243,10 +243,25 @@ describe("analytics events", () => {
         type: "beehiiv:success-toast",
       }),
     ).toBe(true);
+    expect(
+      isBeehiivSignupSuccess("https://subscribe-forms.beehiiv.com", { type: "beehiiv:submitted" }),
+    ).toBe(true);
+    expect(
+      isBeehiivSignupSuccess("https://subscribe-forms.beehiiv.com", {
+        type: "beehiiv:redirect",
+        url: "https://example.com/thanks",
+      }),
+    ).toBe(true);
+    expect(
+      isBeehiivSignupSuccess("https://subscribe-forms.beehiiv.com", { type: "beehiiv:redirect" }),
+    ).toBe(false);
     expect(isBeehiivSignupSuccess("https://evil.example", { type: "beehiiv:success-toast" })).toBe(
       false,
     );
     expect(isBeehiivSignupSuccess("https://subscribe-forms.beehiiv.com", { type: "beehiiv:styles" })).toBe(
+      false,
+    );
+    expect(isBeehiivSignupSuccess("https://subscribe-forms.beehiiv.com", { type: "beehiiv:loaded" })).toBe(
       false,
     );
     const first = shouldTrackSignup({ at: 0, location: "" }, "directory_index", 1000);

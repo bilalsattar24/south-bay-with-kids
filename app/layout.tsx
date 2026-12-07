@@ -3,6 +3,7 @@ import { Fraunces, Source_Sans_3 } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
 import { MetaPixel } from "@/components/MetaPixel";
+import { MetaPixelScript } from "@/components/MetaPixelScript";
 import { GA_MEASUREMENT_ID } from "@/lib/analytics";
 import { metaPixelId } from "@/lib/meta-pixel";
 import { SITE_URL } from "@/lib/site";
@@ -40,10 +41,11 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${fraunces.variable} ${sourceSans.variable}`}>
       <body className="min-h-screen font-sans antialiased">
+        {pixelId ? <MetaPixelScript pixelId={pixelId} /> : null}
         {children}
         <Analytics />
         <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />
-        {pixelId ? <MetaPixel pixelId={pixelId} /> : null}
+        {pixelId ? <MetaPixel /> : null}
       </body>
     </html>
   );

@@ -58,10 +58,27 @@ function asRecord(data: unknown): Record<string, unknown> | null {
   return data as Record<string, unknown>;
 }
 
-/** Beehiiv's embed posts `beehiiv:success-toast` when the success message is shown. */
+/**
+ * Beehiiv's v3 loader treats these iframe messages as a completed signup:
+ * `beehiiv:submitted` (sets the subscribed cookie), `beehiiv:success-toast`
+ * (shows the confirmation), and `beehiiv:redirect` (sends the visitor to the
+ * thank-you URL). Sizing and load messages are not signups.
+ */
+const BEEHIIV_SIGNUP_TYPES = new Set([
+  "beehiiv:submitted",
+  "beehiiv:success-toast",
+  "beehiiv:redirect",
+]);
+
 export function isBeehiivSignupSuccess(origin: string, data: unknown): boolean {
   if (!isBeehiivOrigin(origin)) return false;
-  return asRecord(data)?.type === "beehiiv:success-toast";
+  const record = asRecord(data);
+  const type = record?.type;
+  if (typeof type !== "string" || !BEEHIIV_SIGNUP_TYPES.has(type)) return false;
+  if (type === "beehiiv:redirect") {
+    return typeof record?.url === "string" && record.url.length > 0;
+  }
+  return true;
 }
 
 const SIGNUP_DEDUPE_MS = 2000;

@@ -46,6 +46,14 @@ body {
   width: 100%;
 }
 
+/* The slot reserves the form's height. Drop that once the embed has failed,
+   or the visitor is left with an empty box around the fallback link. */
+.signup-slot-box.is-fallback {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+
 @container (max-width: 459px) {
   .signup-slot-box {
     height: calc(291px * 100cqi / 460px);

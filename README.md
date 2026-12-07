@@ -27,7 +27,7 @@ Issues live in content/issues/ as yyyy-mm-dd-slug.json. The homepage, /archive, 
 
 `/subscribe` is the page for paid traffic. It shows the logo, the same Beehiiv form as the rest of the site, and no main nav or footer. It is indexed and listed in the sitemap.
 
-Ad links keep their query string (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`). Beehiiv's embed loader reads those off the page. The form submits source, medium, and campaign as their own fields, and submits the full landing URL — including `utm_content` and `utm_term` — as `referrer`. The loader does not copy term or content into their own fields; this site still adds any of the five that are missing to the iframe URL. Beehiiv's form has no separate input for `utm_content`, so an `adNN` split lives on the referring URL rather than as its own acquisition field. If the embed does not load, the fallback link goes to the Beehiiv subscribe page with the same UTM params.
+Ad links keep their query string (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`). Beehiiv's embed loader reads those off the page. The form submits source, medium, and campaign as their own fields, and submits the full landing URL — including `utm_content` and `utm_term` — as `referrer`. The loader does not copy term or content into their own fields; this site still adds any of the five that are missing to the iframe URL. Beehiiv's form has no separate input for `utm_content`, so an `adNN` split lives on the referring URL rather than as its own acquisition field. If the embed has not rendered after a few seconds (or the loader script errors), a "Having trouble? Sign up here" link goes to the Beehiiv subscribe page with the same UTM params. Browsers with JavaScript disabled get the noscript button instead.
 
 ## Analytics
 
@@ -37,7 +37,7 @@ GA4 (`G-LPR1XVGCB9`) and Vercel Analytics load on every page.
 
 Set `NEXT_PUBLIC_META_PIXEL_ID` in the Vercel project to the numeric Pixel ID from Meta Events Manager. Production is the one that matters; set it on Preview too if preview URLs should fire the pixel. The ID is not in the repo. When the variable is missing or not numeric, the site does not load `fbevents.js`.
 
-The pixel fires `PageView` on load and again on client-side route changes. A successful Beehiiv signup — the same success signal as the GA4 `sign_up` event — also fires `Lead` and `CompleteRegistration` with `content_name` `newsletter` and `form_location`.
+The pixel snippet is a script in the document, so `PageView` fires on a hard load before React hydrates, and again on client-side route changes. A successful Beehiiv signup fires the same GA4 `sign_up` event plus Meta `Lead` and `CompleteRegistration` (`content_name` `newsletter`, `form_location`). The embed reports success as `beehiiv:submitted`, `beehiiv:success-toast`, or `beehiiv:redirect`; one signup sends one of each event.
 
 `NEXT_PUBLIC_` values are inlined at build time, so changing the variable needs a new deployment.
 
