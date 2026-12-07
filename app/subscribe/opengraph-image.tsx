@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "South Bay with Kids — what's happening this weekend near Torrance, in one Wednesday email";
+  "South Bay with Kids — a free weekly email of what's happening for kids near Torrance and the South Bay, in your inbox before the weekend.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -54,10 +54,10 @@ export default function SubscribeOpenGraphImage() {
             maxWidth: "980px",
           }}
         >
-          What&apos;s happening this weekend near Torrance, in one Wednesday email.
+          What&apos;s happening for kids near Torrance and the South Bay
         </div>
         <div style={{ display: "flex", fontSize: 32, color: "#5c5146" }}>
-          Free. One email a week.
+          A free weekly email, in your inbox before the weekend.
         </div>
       </div>
     ),

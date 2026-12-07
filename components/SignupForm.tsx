@@ -20,13 +20,13 @@ const BEEHIIV_FORM_ID = "79e8c1ec-daf4-4a78-918f-c5aa238e2422";
 const BEEHIIV_LOADER_SRC = "https://subscribe-forms.beehiiv.com/v3/loader.js";
 const EMBED_TIMEOUT_MS = 4000;
 
-function NoscriptSignupLink({ href }: { href: string }) {
+function NoscriptSignupLink({ href, label }: { href: string; label: string }) {
   return (
     <a
       href={href}
       className="inline-flex h-12 items-center justify-center rounded-xl bg-clay px-5 text-base font-medium text-white hover:bg-clay-deep focus:outline-none focus:ring-2 focus:ring-clay/40 focus:ring-offset-2 focus:ring-offset-paper"
     >
-      Get the Wednesday letter
+      {label}
     </a>
   );
 }
@@ -59,7 +59,13 @@ function embedIsVisible(host: HTMLElement | null): boolean {
   return box.height >= 80 && box.width >= 160;
 }
 
-export function SignupForm({ formLocation }: { formLocation: FormLocation }) {
+export function SignupForm({
+  formLocation,
+  fallbackLabel = "Get the Wednesday letter",
+}: {
+  formLocation: FormLocation;
+  fallbackLabel?: string;
+}) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [embedFailed, setEmbedFailed] = useState(false);
   const [fallbackHref, setFallbackHref] = useState(BEEHIIV_SUBSCRIBE_URL);
@@ -126,7 +132,7 @@ export function SignupForm({ formLocation }: { formLocation: FormLocation }) {
       <div className={embedFailed ? "signup-slot-box is-fallback" : "signup-slot-box"}>
         <div ref={hostRef} className="signup-embed" />
         <noscript>
-          <NoscriptSignupLink href={BEEHIIV_SUBSCRIBE_URL} />
+          <NoscriptSignupLink href={BEEHIIV_SUBSCRIBE_URL} label={fallbackLabel} />
         </noscript>
       </div>
       {embedFailed ? <EmbedTroubleLink href={fallbackHref} /> : null}

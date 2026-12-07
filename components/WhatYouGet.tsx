@@ -13,14 +13,18 @@ const beats = [
   },
 ];
 
-export function WhatYouGet() {
+export function WhatYouGet({
+  intro = "Three short beats. That is the letter.",
+}: {
+  intro?: string;
+}) {
   return (
     <section className="border-t border-line/80 bg-paper-deep/40">
       <div className="mx-auto max-w-2xl px-5 py-14 sm:px-6 sm:py-16">
         <h2 className="font-display text-3xl tracking-tight text-ink">
           What you get
         </h2>
-        <p className="mt-2 text-ink-soft">Three short beats. That is the letter.</p>
+        <p className="mt-2 text-ink-soft">{intro}</p>
         <ol className="mt-8 space-y-8">
           {beats.map((beat, index) => (
             <li key={beat.title} className="flex gap-4">

@@ -11,7 +11,7 @@ export function IssuePreview() {
   return (
     <section className="mx-auto max-w-2xl px-5 py-12 sm:px-6 sm:py-14">
       <h2 className="font-display text-2xl tracking-tight text-ink sm:text-3xl">
-        Latest letter
+        Latest email
       </h2>
       <p className="mt-2 text-sm text-ink-soft">{latest.dateLabel}</p>
       <p className="mt-2 font-display text-xl leading-snug text-ink">{latest.title}</p>
