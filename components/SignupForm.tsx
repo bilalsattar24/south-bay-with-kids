@@ -18,9 +18,9 @@ import { trackMetaSignup } from "@/lib/meta-pixel";
 
 const BEEHIIV_FORM_ID = "79e8c1ec-daf4-4a78-918f-c5aa238e2422";
 const BEEHIIV_LOADER_SRC = "https://subscribe-forms.beehiiv.com/v3/loader.js";
-const EMBED_TIMEOUT_MS = 5000;
+const EMBED_TIMEOUT_MS = 4000;
 
-function SubscribeFallbackLink({ href }: { href: string }) {
+function NoscriptSignupLink({ href }: { href: string }) {
   return (
     <a
       href={href}
@@ -29,6 +29,34 @@ function SubscribeFallbackLink({ href }: { href: string }) {
       Get the Wednesday letter
     </a>
   );
+}
+
+function EmbedTroubleLink({ href }: { href: string }) {
+  return (
+    <a
+      href={href}
+      className="mt-3 inline-flex text-base font-medium text-clay underline decoration-clay/40 underline-offset-4 hover:text-clay-deep focus:outline-none focus:ring-2 focus:ring-clay/40 focus:ring-offset-2 focus:ring-offset-paper"
+    >
+      Having trouble? Sign up here
+    </a>
+  );
+}
+
+/** The loader keeps the iframe in a 0-height wrapper until the form reports its size. */
+function embedIsVisible(host: HTMLElement | null): boolean {
+  if (!host) return false;
+  const iframe = host.querySelector("iframe");
+  if (!(iframe instanceof HTMLIFrameElement)) return false;
+  const box = iframe.getBoundingClientRect();
+  let node: HTMLElement | null = iframe.parentElement;
+  while (node && node !== host.parentElement) {
+    const style = window.getComputedStyle(node);
+    const clips =
+      style.overflow === "hidden" || style.overflowY === "hidden";
+    if (clips && node.getBoundingClientRect().height < 80) return false;
+    node = node.parentElement;
+  }
+  return box.height >= 80 && box.width >= 160;
 }
 
 export function SignupForm({ formLocation }: { formLocation: FormLocation }) {
@@ -56,6 +84,10 @@ export function SignupForm({ formLocation }: { formLocation: FormLocation }) {
     installBeehiivIframeUtmPassthrough();
 
     function failEmbed() {
+      if (embedIsVisible(host)) {
+        setEmbedFailed(false);
+        return;
+      }
       setFallbackHref(beehiivSubscribeHref(window.location.search));
       setEmbedFailed(true);
     }
@@ -69,13 +101,16 @@ export function SignupForm({ formLocation }: { formLocation: FormLocation }) {
     script.onerror = () => failEmbed();
 
     const observer = new MutationObserver(() => {
-      if (host.querySelector("iframe")) setEmbedFailed(false);
+      if (embedIsVisible(host)) setEmbedFailed(false);
     });
-    observer.observe(host, { childList: true, subtree: true });
+    observer.observe(host, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["style", "class"],
+    });
 
-    const timer = window.setTimeout(() => {
-      if (!host.querySelector("iframe")) failEmbed();
-    }, EMBED_TIMEOUT_MS);
+    const timer = window.setTimeout(failEmbed, EMBED_TIMEOUT_MS);
 
     host.appendChild(script);
 
@@ -88,13 +123,13 @@ export function SignupForm({ formLocation }: { formLocation: FormLocation }) {
 
   return (
     <div data-form-location={formLocation} className="signup-slot">
-      <div className="signup-slot-box">
-        <div ref={hostRef} className={embedFailed ? "hidden" : "signup-embed"} />
-        {embedFailed ? <SubscribeFallbackLink href={fallbackHref} /> : null}
+      <div className={embedFailed ? "signup-slot-box is-fallback" : "signup-slot-box"}>
+        <div ref={hostRef} className="signup-embed" />
         <noscript>
-          <SubscribeFallbackLink href={BEEHIIV_SUBSCRIBE_URL} />
+          <NoscriptSignupLink href={BEEHIIV_SUBSCRIBE_URL} />
         </noscript>
       </div>
+      {embedFailed ? <EmbedTroubleLink href={fallbackHref} /> : null}
       <Script src={BEEHIIV_LOADER_SRC} strategy="afterInteractive" />
     </div>
   );

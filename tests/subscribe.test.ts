@@ -64,6 +64,7 @@ describe("Meta pixel", () => {
     const js = metaPixelBootstrap("1234567890");
     expect(js).toContain("fbq('init', '1234567890')");
     expect(js).toContain("fbq('track', 'PageView')");
+    expect(js).toContain("if(!window.__sbwkMetaPixel)");
     expect(js).toContain("https://connect.facebook.net/en_US/fbevents.js");
     expect(js).not.toContain("undefined");
     expect(metaSignupParams("subscribe")).toEqual({
