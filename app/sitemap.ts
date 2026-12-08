@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/directory"), changeFrequency: "weekly", priority: 0.9 },
     { url: absoluteUrl("/archive"), changeFrequency: "weekly", priority: 0.6 },
     { url: absoluteUrl("/about"), changeFrequency: "yearly", priority: 0.4 },
+    { url: absoluteUrl("/get-featured"), changeFrequency: "monthly", priority: 0.5 },
   ];
 
   for (const category of directory.categories) {

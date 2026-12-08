@@ -56,12 +56,9 @@ export function LatestIssue() {
       ) : (
         <div className="mt-6 rounded-2xl border border-dashed border-line px-5 py-8">
           <p className="font-display text-2xl text-ink">
-            First issue lands Wednesday
+            The first email goes out before the weekend
           </p>
-          <p className="mt-2 text-ink-soft">
-            Nothing to archive yet. Here is the shape of a letter, empty on
-            purpose.
-          </p>
+          <p className="mt-2 text-ink-soft">Nothing to archive yet.</p>
           <ul className="mt-6 space-y-3 text-sm text-ink-soft/80">
             <li className="rounded-lg bg-paper-deep px-4 py-3">This weekend</li>
             <li className="rounded-lg bg-paper-deep px-4 py-3">

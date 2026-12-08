@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/directory/Breadcrumbs";
 import { JsonLd } from "@/components/directory/JsonLd";
@@ -57,7 +58,10 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       </div>
       <p className="mt-4 text-sm text-ink-soft">
         {category.count} {category.count === 1 ? "business" : "businesses"}.
-        Featured spots, when a business has one, sit above the alphabetical list.
+        Featured spots, when a business has one, sit above the alphabetical list.{" "}
+        <Link href="/get-featured" className="font-medium text-clay hover:text-clay-deep">
+          Get featured.
+        </Link>
       </p>
 
       {lists.featured.length > 0 ? (

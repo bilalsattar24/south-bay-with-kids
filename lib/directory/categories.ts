@@ -178,7 +178,7 @@ export const CATEGORIES: readonly CategoryDefinition[] = [
     listingLabel: "Family Attraction",
     searchPhrase: "museums and aquariums for kids in the South Bay",
     intro: [
-      "Museums and aquariums for kids in the South Bay are the stops the Wednesday letter keeps coming back to: Cabrillo, Madrona Marsh, the Western Museum of Flight, and the Battleship IOWA. Two of them are free or donation-based city and nonprofit sites.",
+      "Museums and aquariums for kids in the South Bay are the stops the weekly email keeps coming back to: Cabrillo, Madrona Marsh, the Western Museum of Flight, and the Battleship IOWA. Two of them are free or donation-based city and nonprofit sites.",
       "Tidepools, nature walks, and ship tours do not run on the same schedule as the building hours. Check the day program before you go, and use the listing here when you want the place itself rather than a single event.",
     ],
   },

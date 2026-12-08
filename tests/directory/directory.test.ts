@@ -205,6 +205,7 @@ describe("sitemap", () => {
     const urls = sitemap().map((entry) => entry.url);
     expect(urls).toContain("https://www.southbaywithkids.com/directory");
     expect(urls).toContain("https://www.southbaywithkids.com/subscribe");
+    expect(urls).toContain("https://www.southbaywithkids.com/get-featured");
     for (const category of directory.categories) {
       expect(urls).toContain(`https://www.southbaywithkids.com/directory/${category.slug}`);
     }
