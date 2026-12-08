@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import { WEEKLY_EMAIL_DESCRIPTION, WEEKLY_EMAIL_FINE_PRINT } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description:
-    "A free Wednesday letter for parents in the South Bay and nearby — local finds, plus the occasional outing worth the drive.",
+  description: WEEKLY_EMAIL_DESCRIPTION,
 };
 
 export default function AboutPage() {
@@ -15,15 +15,14 @@ export default function AboutPage() {
       </h1>
       <div className="mt-8 space-y-5 text-lg leading-relaxed text-ink-soft">
         <p>
-          South Bay with Kids is a local parent newsletter — the kind of Wednesday
-          note you want before the weekend, not another feed to scroll. It is
-          written for families in Torrance and the nearby South Bay, with the
-          occasional outing that is worth about an hour in the car.
+          South Bay with Kids is a free weekly email for parents in Torrance and
+          the nearby South Bay. It is what&apos;s happening for kids nearby, in
+          your inbox before the weekend, plus the occasional outing that is worth
+          about an hour in the car.
         </p>
         <p>
-          It is free. It lands Wednesday mornings. This site is the front porch: a
-          place to read the letter, look back through past issues, and sign
-          up when you are ready.
+          {WEEKLY_EMAIL_FINE_PRINT} This site is the front porch: a place to read
+          past issues and sign up when you are ready.
         </p>
       </div>
     </main>

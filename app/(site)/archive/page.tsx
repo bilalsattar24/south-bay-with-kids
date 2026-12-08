@@ -4,7 +4,7 @@ import { getIssues } from "@/lib/issues";
 
 export const metadata: Metadata = {
   title: "Archive",
-  description: "Past Wednesday issues of South Bay with Kids.",
+  description: "Past issues of the free weekly email from South Bay with Kids.",
 };
 
 export default function ArchivePage() {
@@ -14,20 +14,20 @@ export default function ArchivePage() {
     <main className="mx-auto max-w-2xl px-5 py-12 sm:px-6 sm:py-16">
       <p className="text-sm font-medium tracking-wide text-clay">Archive</p>
       <h1 className="mt-3 font-display text-4xl tracking-tight text-ink">
-        Past Wednesdays
+        Past issues
       </h1>
       <p className="mt-4 text-lg leading-relaxed text-ink-soft">
         {issues.length === 0
-          ? "Issues will show up here once the first letter goes out."
-          : "Newest first. Each issue is the full letter with event cards."}
+          ? "Issues will show up here once the first email goes out."
+          : "Newest first. Each issue is the full email, with the event cards."}
       </p>
 
       {issues.length === 0 ? (
         <div className="mt-10 rounded-2xl border border-dashed border-line bg-paper-deep/50 px-5 py-10">
           <p className="font-display text-xl text-ink">No issues yet</p>
           <p className="mt-2 text-ink-soft">
-            First issue lands Wednesday. Check back then — or sign up on the
-            homepage so it comes to you.
+            The first email goes out before the weekend. Sign up on the homepage
+            so it comes to you.
           </p>
         </div>
       ) : (

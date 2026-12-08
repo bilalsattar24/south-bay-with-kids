@@ -19,6 +19,11 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/get-featured" className="text-ink-soft hover:text-ink">
+                Get featured
+              </Link>
+            </li>
           </ul>
         </nav>
       </div>

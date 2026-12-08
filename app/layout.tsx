@@ -6,7 +6,7 @@ import { MetaPixel } from "@/components/MetaPixel";
 import { MetaPixelScript } from "@/components/MetaPixelScript";
 import { GA_MEASUREMENT_ID } from "@/lib/analytics";
 import { metaPixelId } from "@/lib/meta-pixel";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, WEEKLY_EMAIL_DESCRIPTION } from "@/lib/site";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -27,8 +27,7 @@ export const metadata: Metadata = {
     default: "South Bay with Kids",
     template: "%s · South Bay with Kids",
   },
-  description:
-    "Wednesday finds for parents in the South Bay (Torrance and nearby, plus outings within about an hour).",
+  description: WEEKLY_EMAIL_DESCRIPTION,
 };
 
 export default function RootLayout({

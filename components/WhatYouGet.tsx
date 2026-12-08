@@ -1,3 +1,5 @@
+import { WEEKLY_EMAIL_BEATS } from "@/lib/site";
+
 const beats = [
   {
     title: "This weekend",
@@ -14,7 +16,7 @@ const beats = [
 ];
 
 export function WhatYouGet({
-  intro = "Three short beats. That is the letter.",
+  intro = WEEKLY_EMAIL_BEATS,
 }: {
   intro?: string;
 }) {

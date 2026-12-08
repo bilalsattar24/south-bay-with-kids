@@ -12,6 +12,7 @@ import {
 import { getDirectory } from "@/lib/directory/load";
 import { breadcrumbJsonLd } from "@/lib/directory/schema";
 import { directoryCrumbs, directoryIndexMetadata } from "@/lib/directory/seo";
+import { FEATURED_MONTHLY_DOLLARS, FEATURED_SPOTS_PER_CATEGORY } from "@/lib/featured-inquiry";
 
 export const metadata = directoryIndexMetadata();
 
@@ -46,6 +47,21 @@ export default function DirectoryPage() {
           category has featured businesses, those two spots sit at the top.
         </p>
       </div>
+
+      <aside className="mt-6 rounded-2xl border border-line bg-white/60 px-5 py-4">
+        <p className="text-sm leading-relaxed text-ink-soft">
+          Own a business in this directory? A featured spot is ${FEATURED_MONTHLY_DOLLARS} a
+          month, and a category holds {FEATURED_SPOTS_PER_CATEGORY}.
+        </p>
+        <p className="mt-2">
+          <Link
+            href="/get-featured"
+            className="inline-flex min-h-11 items-center text-sm font-medium text-clay hover:text-clay-deep"
+          >
+            Get featured
+          </Link>
+        </p>
+      </aside>
 
       <div className="mt-8">
         <NewsletterSignup formLocation="directory_index" />
@@ -107,10 +123,7 @@ export default function DirectoryPage() {
       </ul>
 
       <div className="mt-12">
-        <NewsletterSignup
-          formLocation="directory_index"
-          heading="Get the Wednesday letter"
-        />
+        <NewsletterSignup formLocation="directory_index" />
       </div>
     </main>
   );

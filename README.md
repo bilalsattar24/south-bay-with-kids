@@ -1,6 +1,6 @@
 # South Bay with Kids
 
-Wednesday finds for parents in the South Bay (Torrance and nearby, plus outings within about an hour).
+A free weekly email of what's happening for kids near Torrance and the South Bay, in your inbox before the weekend.
 
 ## Local
 
@@ -28,6 +28,14 @@ Issues live in content/issues/ as yyyy-mm-dd-slug.json. The homepage, /archive, 
 `/subscribe` is the page for paid traffic. It shows the logo, the same Beehiiv form as the rest of the site, and no main nav or footer. It is indexed and listed in the sitemap.
 
 Ad links keep their query string (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`). Beehiiv's embed loader reads those off the page. The form submits source, medium, and campaign as their own fields, and submits the full landing URL — including `utm_content` and `utm_term` — as `referrer`. The loader does not copy term or content into their own fields; this site still adds any of the five that are missing to the iframe URL. Beehiiv's form has no separate input for `utm_content`, so an `adNN` split lives on the referring URL rather than as its own acquisition field. If the embed has not rendered after a few seconds (or the loader script errors), a "Having trouble? Sign up here" link goes to the Beehiiv subscribe page with the same UTM params. Browsers with JavaScript disabled get the noscript button instead.
+
+## Get featured
+
+`/get-featured` explains a featured directory spot for a local business: $29 a month or $290 a year, two spots per category. The page does not take payment and does not save the note.
+
+The form opens the visitor's email app with the note addressed to `bilalsattar24@gmail.com`. If that app does not open, the same note stays on the page so they can copy it. With JavaScript disabled, the form still submits as an email to that address.
+
+To send those notes to a different inbox, set `NEXT_PUBLIC_FEATURED_INBOX` to the address and redeploy. You do not need to set it. There is no API key and no new service.
 
 ## Analytics
 

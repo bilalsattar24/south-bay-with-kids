@@ -15,6 +15,7 @@ import {
   installBeehiivIframeUtmPassthrough,
 } from "@/lib/beehiiv-utm";
 import { trackMetaSignup } from "@/lib/meta-pixel";
+import { SIGNUP_LABEL } from "@/lib/site";
 
 const BEEHIIV_FORM_ID = "79e8c1ec-daf4-4a78-918f-c5aa238e2422";
 const BEEHIIV_LOADER_SRC = "https://subscribe-forms.beehiiv.com/v3/loader.js";
@@ -61,7 +62,7 @@ function embedIsVisible(host: HTMLElement | null): boolean {
 
 export function SignupForm({
   formLocation,
-  fallbackLabel = "Get the Wednesday letter",
+  fallbackLabel = SIGNUP_LABEL,
 }: {
   formLocation: FormLocation;
   fallbackLabel?: string;

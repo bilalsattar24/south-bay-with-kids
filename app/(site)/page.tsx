@@ -1,6 +1,8 @@
 import { LatestIssue } from "@/components/LatestIssue";
+import { NewsletterFinePrint } from "@/components/NewsletterFinePrint";
 import { SignupForm } from "@/components/SignupForm";
 import { WhatYouGet } from "@/components/WhatYouGet";
+import { SIGNUP_LABEL, WEEKLY_EMAIL_EYEBROW, WEEKLY_EMAIL_PROMISE } from "@/lib/site";
 
 export default function HomePage() {
   return (
@@ -17,17 +19,17 @@ export default function HomePage() {
 
         <div className="relative mx-auto max-w-2xl px-5 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16">
           <p className="text-sm font-medium tracking-wide text-clay">
-            A free Wednesday letter
+            {WEEKLY_EMAIL_EYEBROW}
           </p>
           <h1 className="mt-3 font-display text-4xl leading-[1.1] tracking-tight text-ink sm:text-5xl">
             South Bay with Kids
           </h1>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft sm:text-xl">
-            Wednesday finds for parents in the South Bay (Torrance and nearby, plus
-            outings within about an hour).
+            {WEEKLY_EMAIL_PROMISE}
           </p>
           <div className="mt-8">
-            <SignupForm formLocation="homepage" />
+            <SignupForm formLocation="homepage" fallbackLabel={SIGNUP_LABEL} />
+            <NewsletterFinePrint />
           </div>
         </div>
       </section>

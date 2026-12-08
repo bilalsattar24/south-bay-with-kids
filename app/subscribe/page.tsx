@@ -2,12 +2,19 @@ import type { Metadata } from "next";
 import { IssuePreview } from "@/components/IssuePreview";
 import { SignupForm } from "@/components/SignupForm";
 import { WhatYouGet } from "@/components/WhatYouGet";
-import { absoluteUrl, SITE_NAME } from "@/lib/site";
+import { NewsletterFinePrint } from "@/components/NewsletterFinePrint";
+import {
+  absoluteUrl,
+  SIGNUP_LABEL,
+  SITE_NAME,
+  WEEKLY_EMAIL_BEATS,
+  WEEKLY_EMAIL_DESCRIPTION,
+  WEEKLY_EMAIL_SUB,
+} from "@/lib/site";
 
 const title = "A free weekly email for kids near Torrance";
-const description =
-  "A free weekly email of what's happening for kids near Torrance and the South Bay, in your inbox before the weekend.";
-const signupLabel = "Get the free weekly email";
+const description = WEEKLY_EMAIL_DESCRIPTION;
+const signupLabel = SIGNUP_LABEL;
 
 export const metadata: Metadata = {
   title,
@@ -28,14 +35,6 @@ export const metadata: Metadata = {
   },
 };
 
-function PrivacyLine() {
-  return (
-    <p className="mt-3 text-sm text-ink-soft">
-      Free. One email a week, on Wednesday. Unsubscribe anytime.
-    </p>
-  );
-}
-
 export default function SubscribePage() {
   return (
     <>
@@ -50,15 +49,15 @@ export default function SubscribePage() {
             What&apos;s happening for kids near Torrance and the South Bay
           </h1>
           <p className="mt-2 text-base leading-snug text-ink-soft sm:text-lg">
-            A free weekly email, in your inbox before the weekend.
+            {WEEKLY_EMAIL_SUB}
           </p>
           <div className="mt-4">
             <SignupForm formLocation="subscribe" fallbackLabel={signupLabel} />
           </div>
-          <PrivacyLine />
+          <NewsletterFinePrint />
         </section>
 
-        <WhatYouGet intro="Three short beats in one free weekly email." />
+        <WhatYouGet intro={WEEKLY_EMAIL_BEATS} />
         <IssuePreview />
 
         <section className="border-t border-line/80">
@@ -69,7 +68,7 @@ export default function SubscribePage() {
             <div className="mt-4">
               <SignupForm formLocation="subscribe" fallbackLabel={signupLabel} />
             </div>
-            <PrivacyLine />
+            <NewsletterFinePrint />
           </div>
         </section>
       </main>
