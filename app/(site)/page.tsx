@@ -1,8 +1,21 @@
+import type { Metadata } from "next";
 import { LatestIssue } from "@/components/LatestIssue";
 import { NewsletterFinePrint } from "@/components/NewsletterFinePrint";
 import { SignupForm } from "@/components/SignupForm";
 import { WhatYouGet } from "@/components/WhatYouGet";
-import { SIGNUP_LABEL, WEEKLY_EMAIL_EYEBROW, WEEKLY_EMAIL_PROMISE } from "@/lib/site";
+import {
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  SIGNUP_LABEL,
+  WEEKLY_EMAIL_EYEBROW,
+  WEEKLY_EMAIL_PROMISE,
+} from "@/lib/site";
+
+export const metadata: Metadata = {
+  // Absolute: the root layout template would append " · South Bay with Kids".
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
+};
 
 export default function HomePage() {
   return (
