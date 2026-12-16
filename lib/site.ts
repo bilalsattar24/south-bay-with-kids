@@ -1,6 +1,14 @@
 export const SITE_URL = "https://www.southbaywithkids.com";
 export const SITE_NAME = "South Bay with Kids";
 
+/** Homepage `<title>`. Set with `title.absolute` so the root template does not append a suffix. */
+export const HOME_TITLE =
+  "South Bay with Kids: Things to Do with Kids in Torrance & the South Bay";
+
+/** Homepage meta description. 140–160 characters. */
+export const HOME_DESCRIPTION =
+  "Kids' events and weekend things to do in Torrance and the South Bay. A free weekly roundup of festivals, outings, and local plans for families nearby.";
+
 export const SIGNUP_LABEL = "Get the free weekly email";
 
 export const WEEKLY_EMAIL_EYEBROW = "A free weekly email";

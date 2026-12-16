@@ -1,7 +1,13 @@
 import fs from "fs";
 import path from "path";
 import { describe, expect, it } from "vitest";
-import { WEEKLY_EMAIL_DESCRIPTION, WEEKLY_EMAIL_FINE_PRINT, SIGNUP_LABEL } from "@/lib/site";
+import {
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  WEEKLY_EMAIL_DESCRIPTION,
+  WEEKLY_EMAIL_FINE_PRINT,
+  SIGNUP_LABEL,
+} from "@/lib/site";
 
 const BANNED = [
   "wednesday letter",
@@ -21,6 +27,20 @@ function sourceFiles(entry: string): string[] {
   if (stat.isFile()) return [full];
   return fs.readdirSync(full).flatMap((name) => sourceFiles(path.join(entry, name)));
 }
+
+describe("homepage metadata copy", () => {
+  it("uses the exact search title and a 140–160 character description", () => {
+    expect(HOME_TITLE).toBe(
+      "South Bay with Kids: Things to Do with Kids in Torrance & the South Bay",
+    );
+    expect(HOME_DESCRIPTION.length).toBeGreaterThanOrEqual(140);
+    expect(HOME_DESCRIPTION.length).toBeLessThanOrEqual(160);
+    expect(HOME_DESCRIPTION.toLowerCase()).toContain("kids' events");
+    expect(HOME_DESCRIPTION.toLowerCase()).toContain("weekend things to do");
+    expect(HOME_DESCRIPTION).toContain("Torrance");
+    expect(HOME_DESCRIPTION).toContain("the South Bay");
+  });
+});
 
 describe("weekly email wording", () => {
   it("keeps the subscribe promise and the Wednesday send day in the fine print", () => {

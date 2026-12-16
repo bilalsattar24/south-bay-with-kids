@@ -5,6 +5,7 @@ import { getIssues } from "@/lib/issues";
 export const metadata: Metadata = {
   title: "Archive",
   description: "Past issues of the free weekly email from South Bay with Kids.",
+  alternates: { canonical: "/archive" },
 };
 
 export default function ArchivePage() {
