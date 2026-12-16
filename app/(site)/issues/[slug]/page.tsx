@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { NewsletterSignup } from "@/components/directory/NewsletterSignup";
 import { PickCard } from "@/components/PickCard";
+import { issueDocumentTitle } from "@/lib/issue-title";
 import {
   getIssue,
   getIssues,
@@ -25,7 +26,8 @@ export async function generateMetadata({
   const issue = getIssue(slug);
   if (!issue) return { title: "Issue" };
   return {
-    title: issue.title,
+    // Absolute: the layout template's " · South Bay with Kids" would exceed 65 characters.
+    title: { absolute: issueDocumentTitle(issue) },
     description: issue.intro,
   };
 }
