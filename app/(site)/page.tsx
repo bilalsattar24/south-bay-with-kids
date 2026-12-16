@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   // Absolute: the root layout template would append " · South Bay with Kids".
   title: { absolute: HOME_TITLE },
   description: HOME_DESCRIPTION,
+  alternates: { canonical: "/" },
 };
 
 export default function HomePage() {

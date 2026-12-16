@@ -4,6 +4,7 @@ import { WEEKLY_EMAIL_DESCRIPTION, WEEKLY_EMAIL_FINE_PRINT } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About",
   description: WEEKLY_EMAIL_DESCRIPTION,
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {

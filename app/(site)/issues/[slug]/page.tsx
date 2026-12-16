@@ -29,6 +29,7 @@ export async function generateMetadata({
     // Absolute: the layout template's " · South Bay with Kids" would exceed 65 characters.
     title: { absolute: issueDocumentTitle(issue) },
     description: issue.intro,
+    alternates: { canonical: issue.href },
   };
 }
 
