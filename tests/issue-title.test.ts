@@ -1,11 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getIssues } from "@/lib/issues";
-import {
-  ISSUE_TITLE_LIMIT,
-  formatWeekendRange,
-  issueDocumentTitle,
-  issueTitleForRange,
-} from "@/lib/issue-title";
+import { formatWeekendRange, issueDocumentTitle, issueTitleForRange } from "@/lib/issue-title";
 
 const PREFERRED = "Things to Do with Kids in the South Bay This Weekend";
 const EN_DASH = "\u2013";
@@ -32,38 +27,39 @@ describe("formatWeekendRange", () => {
 });
 
 describe("issueTitleForRange", () => {
-  it("keeps the preferred wording when it fits", () => {
+  it("keeps the preferred wording for a same-month weekend", () => {
     const title = issueTitleForRange(`Dec 12${EN_DASH}13`);
     expect(title).toBe(`${PREFERRED}, Dec 12${EN_DASH}13`);
     expect(title.length).toBe(63);
-    expect(title.length).toBeLessThanOrEqual(ISSUE_TITLE_LIMIT);
+    expect(title).toContain("in the South Bay");
   });
 
-  it("drops \"the \" when a cross-month range would pass 65 characters", () => {
+  it("keeps \"the\" on a cross-month weekend even at 66 characters", () => {
     const title = issueTitleForRange(`Oct 31${EN_DASH}Nov 1`);
-    expect(title).toBe(`Things to Do with Kids in South Bay This Weekend, Oct 31${EN_DASH}Nov 1`);
-    expect(title.length).toBe(62);
-    expect(`${PREFERRED}, Oct 31${EN_DASH}Nov 1`.length).toBe(66);
+    expect(title).toBe(`${PREFERRED}, Oct 31${EN_DASH}Nov 1`);
+    expect(title.length).toBe(66);
   });
 
-  it("uses the same shorter form for Jan 31–Feb 1", () => {
+  it("keeps \"the\" for Jan 31–Feb 1", () => {
     const title = issueTitleForRange(`Jan 31${EN_DASH}Feb 1`);
-    expect(title).toBe(`Things to Do with Kids in South Bay This Weekend, Jan 31${EN_DASH}Feb 1`);
-    expect(title.length).toBeLessThanOrEqual(ISSUE_TITLE_LIMIT);
+    expect(title).toBe(`${PREFERRED}, Jan 31${EN_DASH}Feb 1`);
+    expect(title.length).toBe(66);
   });
 
-  it("drops \"This Weekend\" before giving up on the date", () => {
-    const title = issueTitleForRange(`September 30${EN_DASH}October 1`);
-    expect(title).toBe(`Things to Do with Kids in the South Bay, September 30${EN_DASH}October 1`);
-    expect(title.length).toBeLessThanOrEqual(ISSUE_TITLE_LIMIT);
+  it("drops \"This Weekend\" only for a genuinely extreme range, and still keeps \"the\"", () => {
+    const range = `September 30${EN_DASH}October 1 extra`;
+    const title = issueTitleForRange(range);
+    expect(`${PREFERRED}, ${range}`.length).toBeGreaterThan(80);
+    expect(title).toBe(`Things to Do with Kids in the South Bay, ${range}`);
+    expect(title).toContain("in the South Bay");
+    expect(title.length).toBeLessThanOrEqual(80);
   });
 
   it("omits a range that cannot fit, and omits a missing date", () => {
-    expect(issueTitleForRange(`September 30${EN_DASH}October 1 and then some extra words`)).toBe(
-      PREFERRED,
-    );
+    const range = `September 30${EN_DASH}October 1 and still more words here`;
+    expect(`Things to Do with Kids in the South Bay, ${range}`.length).toBeGreaterThan(80);
+    expect(issueTitleForRange(range)).toBe(PREFERRED);
     expect(issueTitleForRange(null)).toBe(PREFERRED);
-    expect(PREFERRED.length).toBeLessThanOrEqual(ISSUE_TITLE_LIMIT);
   });
 });
 
@@ -162,8 +158,8 @@ describe("published issues", () => {
     "2026-10-14-trunk-or-treat-pumpkin-race-sea-scare": `${PREFERRED}, Oct 17${EN_DASH}18`,
     "2026-10-21-scarium-costume-parade-dia-de-muertos": `${PREFERRED}, Oct 24${EN_DASH}25`,
     "2026-10-23-scarium-costume-parade-dia-de-muertos": `${PREFERRED}, Oct 24${EN_DASH}25`,
-    "2026-10-28-mall-o-ween-harbor-haunts-dia-de-muertos": `Things to Do with Kids in South Bay This Weekend, Oct 31${EN_DASH}Nov 1`,
-    "2026-10-30-mall-o-ween-harbor-haunts-dia-de-muertos": `Things to Do with Kids in South Bay This Weekend, Oct 31${EN_DASH}Nov 1`,
+    "2026-10-28-mall-o-ween-harbor-haunts-dia-de-muertos": `${PREFERRED}, Oct 31${EN_DASH}Nov 1`,
+    "2026-10-30-mall-o-ween-harbor-haunts-dia-de-muertos": `${PREFERRED}, Oct 31${EN_DASH}Nov 1`,
     "2026-11-04-snow-santa-dinosaurs-veterans-day": `${PREFERRED}, Nov 7${EN_DASH}8`,
     "2026-11-11-neverland-santa-harvest-faire": `${PREFERRED}, Nov 14${EN_DASH}15`,
     "2026-11-18-santa-helicopter-harbor-glow-hermosa-ferris-wheel": `${PREFERRED}, Nov 21${EN_DASH}22`,
@@ -172,13 +168,14 @@ describe("published issues", () => {
     "2026-12-09-king-harbor-boats-snow-day-fireworks": `${PREFERRED}, Dec 12${EN_DASH}13`,
   };
 
-  it("titles every issue for its own weekend and stays within 65 characters", () => {
+  it("titles every issue for its own weekend and keeps \"the\"", () => {
     const issues = getIssues();
     expect(issues.map((issue) => issue.slug).sort()).toEqual(Object.keys(expected).sort());
     for (const issue of issues) {
       const title = issueDocumentTitle(issue);
       expect(title, issue.slug).toBe(expected[issue.slug]);
-      expect(title.length, title).toBeLessThanOrEqual(ISSUE_TITLE_LIMIT);
+      expect(title, issue.slug).toContain("in the South Bay");
+      expect(title.length, title).toBeLessThanOrEqual(66);
       expect(title, issue.slug).not.toBe(issue.title);
     }
   });

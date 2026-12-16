@@ -12,26 +12,29 @@ import { parseWhen } from "@/lib/events/when";
  * after the issue send date — or the Saturday before, when the send date is
  * a Sunday.
  *
- * Preferred form, kept at or under {@link ISSUE_TITLE_LIMIT} characters:
- * "Things to Do with Kids in the South Bay This Weekend, Dec 12–13"
+ * Standard form, always including "the", even when a cross-month range
+ * runs a few characters past 65:
+ * "Things to Do with Kids in the South Bay This Weekend, Dec 12–13" (63)
+ * "Things to Do with Kids in the South Bay This Weekend, Oct 31–Nov 1" (66)
  * (en dash, no spaces around it). Same month drops the repeated month;
  * a month change keeps both ("Jan 31–Feb 1", "Oct 31–Nov 1").
  *
- * Length fallbacks, in order, used only when the previous form is over 65:
- * 1. Drop "the " before "South Bay". A cross-month range is 66 characters
- *    with "the " and 62 without, so "Oct 31–Nov 1" uses this form.
- * 2. Also drop "This Weekend".
- * 3. If the range is still too long, omit the date.
+ * A normal weekend label always uses that form. Only a genuinely extreme
+ * range (longer than {@link EXTREME_TITLE_LIMIT} characters once prefixed)
+ * shortens, and those shortenings still keep "the":
+ * 1. Drop "This Weekend".
+ * 2. If that is still too long, omit the date.
  *
- * With no resolvable date the title is the preferred sentence and no suffix.
+ * With no resolvable date the title is the standard sentence and no suffix.
  */
-export const ISSUE_TITLE_LIMIT = 65;
 
 const EN_DASH = "\u2013";
 
 const PREFERRED_PREFIX = "Things to Do with Kids in the South Bay This Weekend";
-const DROP_THE_PREFIX = "Things to Do with Kids in South Bay This Weekend";
 const DROP_WEEKEND_PREFIX = "Things to Do with Kids in the South Bay";
+
+/** Past this, a range is not a normal weekend label. Cross-month titles (66) stay under it. */
+const EXTREME_TITLE_LIMIT = 80;
 
 const MONTHS = [
   "Jan",
@@ -73,14 +76,10 @@ export function formatWeekendRange(saturday: string, sunday: string): string | n
 /** Assembles a title from an already formatted range. `null` means no date. */
 export function issueTitleForRange(range: string | null): string {
   if (!range) return PREFERRED_PREFIX;
-  const candidates = [
-    `${PREFERRED_PREFIX}, ${range}`,
-    `${DROP_THE_PREFIX}, ${range}`,
-    `${DROP_WEEKEND_PREFIX}, ${range}`,
-  ];
-  for (const candidate of candidates) {
-    if ([...candidate].length <= ISSUE_TITLE_LIMIT) return candidate;
-  }
+  const preferred = `${PREFERRED_PREFIX}, ${range}`;
+  if ([...preferred].length <= EXTREME_TITLE_LIMIT) return preferred;
+  const shorter = `${DROP_WEEKEND_PREFIX}, ${range}`;
+  if ([...shorter].length <= EXTREME_TITLE_LIMIT) return shorter;
   return PREFERRED_PREFIX;
 }
 
