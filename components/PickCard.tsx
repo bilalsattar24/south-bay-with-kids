@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { LinkedText } from "@/components/LinkedText";
 import { OfficialEventLink } from "@/components/OfficialEventLink";
 import { findListingForPlace } from "@/lib/directory/match";
 import { getDirectory } from "@/lib/directory/load";
@@ -139,7 +140,11 @@ export function PickCard({ pick }: { pick: EventPick }) {
         ) : null}
         {pick.parking ? <Row label="Parking">{pick.parking}</Row> : null}
         {pick.food ? <Row label="Food">{pick.food}</Row> : null}
-        {pick.why ? <Row label="Why">{pick.why}</Row> : null}
+        {pick.why ? (
+          <Row label="Why">
+            <LinkedText text={pick.why} listings={getDirectory().listings} />
+          </Row>
+        ) : null}
         {pick.age_gate ? <Row label="Ages">{pick.age_gate}</Row> : null}
       </dl>
     </article>

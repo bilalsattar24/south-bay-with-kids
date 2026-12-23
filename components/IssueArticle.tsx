@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { LinkedText } from "@/components/LinkedText";
 import { NewsletterSignup } from "@/components/directory/NewsletterSignup";
 import { PickCard } from "@/components/PickCard";
+import { getDirectory } from "@/lib/directory/load";
 import {
   ISSUE_SECTIONS,
   SECTION_LABELS,
@@ -20,6 +22,7 @@ export function IssueArticle({
   const sections = ISSUE_SECTIONS.filter((section) =>
     issue.picks.some((pick) => pick.section === section),
   );
+  const listings = getDirectory().listings;
 
   return (
     <main className="mx-auto max-w-2xl px-5 py-12 sm:px-6 sm:py-16">
@@ -31,7 +34,9 @@ export function IssueArticle({
       </h1>
       <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink-soft">
         {issue.intro.split(/\n\n+/).map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
+          <p key={paragraph}>
+            <LinkedText text={paragraph} listings={listings} />
+          </p>
         ))}
       </div>
 
