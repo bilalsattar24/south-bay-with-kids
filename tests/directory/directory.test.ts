@@ -167,6 +167,34 @@ describe("directory SEO", () => {
     }
   });
 
+  it("adds parent-decision sections on the top seven hubs, grounded in listing records", () => {
+    const hubSlugs = [
+      "pediatric-dentists-and-orthodontists",
+      "indoor-playgrounds-and-play-spaces",
+      "gymnastics-tumbling-and-kids-fitness",
+      "dance-studios",
+      "birthday-party-venues-and-family-entertainment",
+      "swim-schools-and-lessons",
+      "youth-sports-and-leagues",
+    ];
+    for (const slug of hubSlugs) {
+      const category = directory.categories.find((item) => item.slug === slug);
+      const listings = directory.listings.filter((listing) => listing.categorySlug === slug);
+      expect(category?.sections?.length).toBeGreaterThan(0);
+      const copy = [
+        ...(category?.intro ?? []),
+        ...(category?.sections ?? []).flatMap((section) => [section.heading, ...section.paragraphs]),
+      ].join(" ");
+      for (const listing of listings) {
+        expect(copy).toContain(listing.name);
+        expect(copy).toContain(listing.city);
+      }
+      expect(copy).not.toMatch(/\$\d/);
+    }
+    const other = directory.categories.filter((category) => !hubSlugs.includes(category.slug));
+    expect(other.every((category) => !category.sections?.length)).toBe(true);
+  });
+
   it("starts every listing meta description with a capital letter and natural phrasing", () => {
     for (const listing of directory.listings) {
       const description = listingMetaDescription(listing);
