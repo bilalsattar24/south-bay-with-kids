@@ -166,6 +166,7 @@ describe("published issues", () => {
     "2026-11-25-turkey-trots-terranea-tree-santa-float": `${PREFERRED}, Nov 28${EN_DASH}29`,
     "2026-12-02-boat-parade-snow-sledding-hermosa-menorah": `${PREFERRED}, Dec 5${EN_DASH}6`,
     "2026-12-09-king-harbor-boats-snow-day-fireworks": `${PREFERRED}, Dec 12${EN_DASH}13`,
+    "2026-12-16-holiday-lights-train-snow-tinker-bell": `${PREFERRED}, Dec 19${EN_DASH}20`,
   };
 
   it("titles every issue for its own weekend and keeps \"the\"", () => {
