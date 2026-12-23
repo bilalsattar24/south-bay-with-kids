@@ -10,6 +10,7 @@ import {
   ISSUE_SECTIONS,
   SECTION_LABELS,
 } from "@/lib/issues";
+import { socialMetadata } from "@/lib/seo";
 
 type IssuePageProps = {
   params: Promise<{ slug: string }>;
@@ -25,11 +26,18 @@ export async function generateMetadata({
   const { slug } = await params;
   const issue = getIssue(slug);
   if (!issue) return { title: "Issue" };
+  const title = issueDocumentTitle(issue);
   return {
     // Absolute: the layout template's " · South Bay with Kids" would exceed 65 characters.
-    title: { absolute: issueDocumentTitle(issue) },
+    title: { absolute: title },
     description: issue.intro,
     alternates: { canonical: issue.href },
+    ...socialMetadata({
+      title,
+      description: issue.intro,
+      path: issue.href,
+      type: "article",
+    }),
   };
 }
 

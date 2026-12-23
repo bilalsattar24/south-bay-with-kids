@@ -10,12 +10,18 @@ import {
   WEEKLY_EMAIL_EYEBROW,
   WEEKLY_EMAIL_PROMISE,
 } from "@/lib/site";
+import { socialMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
   // Absolute: the root layout template would append " · South Bay with Kids".
   title: { absolute: HOME_TITLE },
   description: HOME_DESCRIPTION,
   alternates: { canonical: "/" },
+  ...socialMetadata({
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    path: "/",
+  }),
 };
 
 export default function HomePage() {

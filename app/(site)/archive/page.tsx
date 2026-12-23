@@ -1,11 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getIssues } from "@/lib/issues";
+import { socialMetadata } from "@/lib/seo";
+
+const ARCHIVE_TITLE = "Archive";
+const ARCHIVE_DESCRIPTION =
+  "Past issues of the free weekly email from South Bay with Kids.";
 
 export const metadata: Metadata = {
-  title: "Archive",
-  description: "Past issues of the free weekly email from South Bay with Kids.",
+  title: ARCHIVE_TITLE,
+  description: ARCHIVE_DESCRIPTION,
   alternates: { canonical: "/archive" },
+  ...socialMetadata({
+    title: `${ARCHIVE_TITLE} · South Bay with Kids`,
+    description: ARCHIVE_DESCRIPTION,
+    path: "/archive",
+  }),
 };
 
 export default function ArchivePage() {
