@@ -73,10 +73,6 @@ export function SignupForm({
   const [fallbackHref, setFallbackHref] = useState(BEEHIIV_SUBSCRIBE_URL);
 
   useEffect(() => {
-    setFallbackHref(beehiivSubscribeHref(window.location.search));
-  }, []);
-
-  useEffect(() => {
     function onMessage(event: MessageEvent) {
       if (!isBeehiivSignupSuccess(event.origin, event.data)) return;
       if (!noteSignup(formLocation)) return;
@@ -90,6 +86,8 @@ export function SignupForm({
   useLayoutEffect(() => {
     const host = hostRef.current;
     if (!host) return;
+
+    setFallbackHref(beehiivSubscribeHref(window.location.search));
 
     // The loader reads the page URL. This adds utm_term and utm_content, which
     // it stores but does not copy onto the iframe, before that iframe loads.
