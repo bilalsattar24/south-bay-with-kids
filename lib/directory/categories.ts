@@ -117,7 +117,8 @@ export const CATEGORIES: readonly CategoryDefinition[] = [
         heading: "Dance studios in Redondo Beach, Hermosa Beach, and Lomita",
         paragraphs: [
           "Redondo Beach: Dance 1 at 2228 Artesia Blvd is listed as a long-running Redondo Beach dance studio. Rise Academy of Dance at 633A N Pacific Coast Hwy is listed as a ballet-focused academy in Redondo Beach.",
-          "Hermosa Beach: School of Dance and Music at 1151 Aviation Blvd lists dance plus music lessons. Lomita: South Bay Dance Center at 24823 Western Ave lists dance classes serving Lomita/Torrance families.",
+          "Hermosa Beach: School of Dance and Music at 1151 Aviation Blvd lists dance plus music lessons.",
+          "Lomita: South Bay Dance Center at 24823 Western Ave lists dance classes serving Lomita/Torrance families.",
         ],
       },
       {
