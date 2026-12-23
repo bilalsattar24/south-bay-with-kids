@@ -1,3 +1,8 @@
+export type CategorySection = {
+  heading: string;
+  paragraphs: readonly string[];
+};
+
 export type CategoryDefinition = {
   name: string;
   slug: string;
@@ -11,6 +16,8 @@ export type CategoryDefinition = {
   /** Phrase woven into listing meta descriptions. */
   searchPhrase: string;
   intro: readonly string[];
+  /** Optional parent-decision sections with H2s, grounded in listing records. */
+  sections?: readonly CategorySection[];
 };
 
 export const CATEGORIES: readonly CategoryDefinition[] = [
@@ -18,9 +25,9 @@ export const CATEGORIES: readonly CategoryDefinition[] = [
     name: "Indoor Playgrounds & Play Spaces",
     slug: "indoor-playgrounds-and-play-spaces",
     schemaType: "EntertainmentBusiness",
-    title: "Indoor Playgrounds in Torrance & the South Bay",
+    title: "Best Indoor Playgrounds in Torrance & the South Bay (LA)",
     description:
-      "Indoor playgrounds in Torrance and the South Bay, from Del Amo play spaces to beach-city gyms. Ages, parties, and drop-in play for local parents.",
+      "Indoor playgrounds in Torrance and the South Bay (LA). Compare Del Amo play spaces, Redondo Beach and Lawndale gyms, and AdventurePlex in Manhattan Beach.",
     listingLabel: "Indoor Playground",
     searchPhrase: "Indoor playgrounds in Torrance",
     intro: [
@@ -32,9 +39,9 @@ export const CATEGORIES: readonly CategoryDefinition[] = [
     name: "Swim Schools & Lessons",
     slug: "swim-schools-and-lessons",
     schemaType: "SportsActivityLocation",
-    title: "Kids Swim Lessons in the South Bay",
+    title: "Best Swim Schools in Torrance & the South Bay (LA)",
     description:
-      "Kids swim lessons South Bay families book year-round: Torrance swim schools, the city plunge, and the Y. Compare programs before you enroll.",
+      "Kids swim schools in Torrance and the South Bay (LA). Compare Del Amo swim schools, the city plunge, South Bay Aquatics, and the Torrance-South Bay YMCA.",
     listingLabel: "Kids Swim Lessons",
     searchPhrase: "Kids swim lessons in the South Bay",
     intro: [
@@ -46,9 +53,9 @@ export const CATEGORIES: readonly CategoryDefinition[] = [
     name: "Dance Studios",
     slug: "dance-studios",
     schemaType: "SportsActivityLocation",
-    title: "Kids Dance Studios in Torrance & the South Bay",
+    title: "Best Dance Studios in Torrance & the South Bay (LA)",
     description:
-      "Dance studios for kids in Torrance, Redondo Beach, Hermosa Beach, and Lomita. Ballet, tap, hip hop, and toddler classes from local studios.",
+      "Kids dance studios in Torrance and the South Bay (LA). Compare Torrance, Redondo Beach, Hermosa Beach, and Lomita studios, including toddler classes and ballet.",
     listingLabel: "Dance Studio",
     searchPhrase: "Kids dance studios in Torrance",
     intro: [
@@ -74,9 +81,9 @@ export const CATEGORIES: readonly CategoryDefinition[] = [
     name: "Gymnastics, Tumbling & Kids Fitness",
     slug: "gymnastics-tumbling-and-kids-fitness",
     schemaType: "SportsActivityLocation",
-    title: "Kids Gymnastics in Torrance",
+    title: "Best Gymnastics & Kids Fitness in Torrance & the South Bay (LA)",
     description:
-      "Kids gymnastics in Torrance: tumbling, fitness classes, and team gyms. Parent-and-tot through elementary, plus gyms that host birthday parties.",
+      "Kids gymnastics and fitness in Torrance and the South Bay (LA). Compare Torrance gyms, a team club, and studios that list ages, camps, or parties.",
     listingLabel: "Kids Gymnastics",
     searchPhrase: "Kids gymnastics in Torrance",
     intro: [
@@ -88,9 +95,9 @@ export const CATEGORIES: readonly CategoryDefinition[] = [
     name: "Birthday Party Venues & Family Entertainment",
     slug: "birthday-party-venues-and-family-entertainment",
     schemaType: "EntertainmentBusiness",
-    title: "Kids Birthday Party Venues in Torrance",
+    title: "Best Birthday Party Venues in Torrance & the South Bay (LA)",
     description:
-      "Kids birthday party venues in Torrance and the South Bay: arcades, bowling, and indoor playgrounds that host family parties.",
+      "Kids birthday party venues in Torrance and the South Bay (LA). Compare Torrance arcades and bowling, Scooter's Jungle in El Segundo, and Level Up Bowl.",
     listingLabel: "Birthday Party Venue",
     searchPhrase: "Kids birthday party venues in Torrance",
     intro: [
@@ -130,9 +137,9 @@ export const CATEGORIES: readonly CategoryDefinition[] = [
     name: "Pediatric Dentists & Orthodontists",
     slug: "pediatric-dentists-and-orthodontists",
     schemaType: "Dentist",
-    title: "Pediatric Dentists in Torrance",
+    title: "Best Pediatric Dentists in Torrance & the South Bay (LA)",
     description:
-      "Pediatric dentists in Torrance and the South Bay. Children-focused dental and orthodontic practices, with addresses and phones.",
+      "Pediatric dentists in Torrance and the South Bay (LA). Compare five Torrance practices, including one combined dentistry and orthodontics office.",
     listingLabel: "Pediatric Dentist",
     searchPhrase: "Pediatric dentists in Torrance",
     intro: [
@@ -200,9 +207,9 @@ export const CATEGORIES: readonly CategoryDefinition[] = [
     name: "Youth Sports & Leagues",
     slug: "youth-sports-and-leagues",
     schemaType: "SportsOrganization",
-    title: "Youth Sports & Leagues in Torrance",
+    title: "Best Youth Sports & Leagues in Torrance & the South Bay (LA)",
     description:
-      "Youth sports and leagues in Torrance: little league, girls softball, and youth football and cheer. Community programs for registration season.",
+      "Youth sports leagues in Torrance and the South Bay (LA). Compare three Little League programs, Torrance girls softball, and youth tackle football and cheer.",
     listingLabel: "Youth Sports League",
     searchPhrase: "Youth sports leagues in Torrance",
     intro: [

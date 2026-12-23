@@ -140,7 +140,31 @@ describe("directory SEO", () => {
       expect(description.length).toBeLessThanOrEqual(160);
     }
     expect(directory.categories[0].description.toLowerCase()).toContain("indoor playgrounds in torrance");
-    expect(directory.categories[1].description).toContain("Kids swim lessons South Bay");
+    expect(directory.categories[1].description.toLowerCase()).toContain("kids swim schools in torrance");
+  });
+
+  it("uses search-oriented titles on the top seven category hubs", () => {
+    const expected: Record<string, string> = {
+      "pediatric-dentists-and-orthodontists":
+        "Best Pediatric Dentists in Torrance & the South Bay (LA)",
+      "indoor-playgrounds-and-play-spaces":
+        "Best Indoor Playgrounds in Torrance & the South Bay (LA)",
+      "gymnastics-tumbling-and-kids-fitness":
+        "Best Gymnastics & Kids Fitness in Torrance & the South Bay (LA)",
+      "dance-studios": "Best Dance Studios in Torrance & the South Bay (LA)",
+      "birthday-party-venues-and-family-entertainment":
+        "Best Birthday Party Venues in Torrance & the South Bay (LA)",
+      "swim-schools-and-lessons": "Best Swim Schools in Torrance & the South Bay (LA)",
+      "youth-sports-and-leagues":
+        "Best Youth Sports & Leagues in Torrance & the South Bay (LA)",
+    };
+    for (const [slug, title] of Object.entries(expected)) {
+      const category = directory.categories.find((item) => item.slug === slug);
+      expect(category?.title).toBe(title);
+      expect(category?.description).toContain("Torrance");
+      expect(category?.description).toContain("South Bay");
+      expect(category?.description).toContain("(LA)");
+    }
   });
 
   it("starts every listing meta description with a capital letter and natural phrasing", () => {
