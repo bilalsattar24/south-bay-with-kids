@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/directory/JsonLd";
 import { NewsletterSignup } from "@/components/directory/NewsletterSignup";
 import { PickCard } from "@/components/PickCard";
 import { issueDocumentTitle } from "@/lib/issue-title";
+import { issueJsonLd } from "@/lib/schema";
 import {
   getIssue,
   getIssues,
@@ -52,6 +54,7 @@ export default async function IssuePage({ params }: IssuePageProps) {
 
   return (
     <main className="mx-auto max-w-2xl px-5 py-12 sm:px-6 sm:py-16">
+      <JsonLd data={issueJsonLd(issue)} />
       <p className="text-sm font-medium tracking-wide text-clay">
         {issue.dateLabel}
       </p>

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/directory/JsonLd";
 import { LatestIssue } from "@/components/LatestIssue";
 import { NewsletterFinePrint } from "@/components/NewsletterFinePrint";
 import { SignupForm } from "@/components/SignupForm";
 import { WhatYouGet } from "@/components/WhatYouGet";
+import { homeJsonLd } from "@/lib/schema";
 import {
   HOME_DESCRIPTION,
   HOME_TITLE,
@@ -27,6 +29,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <main>
+      <JsonLd data={homeJsonLd()} />
       <section className="relative overflow-hidden">
         <div
           aria-hidden="true"

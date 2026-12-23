@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/directory/JsonLd";
 import { getIssues } from "@/lib/issues";
+import { archiveJsonLd } from "@/lib/schema";
 import { socialMetadata } from "@/lib/seo";
 
 const ARCHIVE_TITLE = "Archive";
@@ -23,6 +25,7 @@ export default function ArchivePage() {
 
   return (
     <main className="mx-auto max-w-2xl px-5 py-12 sm:px-6 sm:py-16">
+      <JsonLd data={archiveJsonLd(issues)} />
       <p className="text-sm font-medium tracking-wide text-clay">Archive</p>
       <h1 className="mt-3 font-display text-4xl tracking-tight text-ink">
         Past issues
