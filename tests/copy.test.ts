@@ -3,6 +3,8 @@ import path from "path";
 import { describe, expect, it } from "vitest";
 import {
   HOME_DESCRIPTION,
+  HOME_H1,
+  HOME_INTRO,
   HOME_TITLE,
   WEEKLY_EMAIL_DESCRIPTION,
   WEEKLY_EMAIL_FINE_PRINT,
@@ -39,6 +41,22 @@ describe("homepage metadata copy", () => {
     expect(HOME_DESCRIPTION.toLowerCase()).toContain("weekend things to do");
     expect(HOME_DESCRIPTION).toContain("Torrance");
     expect(HOME_DESCRIPTION).toContain("the South Bay");
+  });
+
+  it("uses a regional H1 and names the LA South Bay cities", () => {
+    expect(HOME_H1).toBe(
+      "Things to Do with Kids in Torrance & the South Bay (LA)",
+    );
+    for (const city of [
+      "Torrance",
+      "Redondo Beach",
+      "Manhattan Beach",
+      "Hermosa Beach",
+      "Palos Verdes",
+      "El Segundo",
+    ]) {
+      expect(HOME_INTRO).toContain(city);
+    }
   });
 });
 
