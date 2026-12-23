@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/seo";
 import { WEEKLY_EMAIL_DESCRIPTION, WEEKLY_EMAIL_FINE_PRINT } from "@/lib/site";
 
+const ABOUT_TITLE = "About";
+
 export const metadata: Metadata = {
-  title: "About",
+  title: ABOUT_TITLE,
   description: WEEKLY_EMAIL_DESCRIPTION,
   alternates: { canonical: "/about" },
+  ...socialMetadata({
+    title: `${ABOUT_TITLE} · South Bay with Kids`,
+    description: WEEKLY_EMAIL_DESCRIPTION,
+    path: "/about",
+  }),
 };
 
 export default function AboutPage() {

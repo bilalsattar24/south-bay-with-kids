@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { IssueArticle } from "@/components/IssueArticle";
+import { issueMetaDescription } from "@/lib/issue-description";
 import { issueDocumentTitle } from "@/lib/issue-title";
 import { getLatestIssue } from "@/lib/issues";
 import { pageMetadata } from "@/lib/page-metadata";
+import { socialMetadata } from "@/lib/seo";
 
 const THIS_WEEKEND_PATH = "/this-weekend";
 const FALLBACK_TITLE = "Things to Do with Kids in the South Bay This Weekend";
@@ -20,12 +22,22 @@ export function generateMetadata(): Metadata {
       absoluteTitle: true,
     });
   }
-  return pageMetadata({
-    title: issueDocumentTitle(latest),
-    description: latest.intro,
-    path: THIS_WEEKEND_PATH,
-    absoluteTitle: true,
-  });
+  const title = issueDocumentTitle(latest);
+  const description = issueMetaDescription(latest);
+  return {
+    ...pageMetadata({
+      title,
+      description,
+      path: THIS_WEEKEND_PATH,
+      absoluteTitle: true,
+    }),
+    ...socialMetadata({
+      title,
+      description,
+      path: THIS_WEEKEND_PATH,
+      type: "article",
+    }),
+  };
 }
 
 export default function ThisWeekendPage() {

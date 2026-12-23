@@ -68,6 +68,7 @@ export function SignupForm({
   fallbackLabel?: string;
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
+  const [embedReady, setEmbedReady] = useState(false);
   const [embedFailed, setEmbedFailed] = useState(false);
   const [fallbackHref, setFallbackHref] = useState(BEEHIIV_SUBSCRIBE_URL);
 
@@ -86,13 +87,20 @@ export function SignupForm({
     const host = hostRef.current;
     if (!host) return;
 
+    setFallbackHref(beehiivSubscribeHref(window.location.search));
+
     // The loader reads the page URL. This adds utm_term and utm_content, which
     // it stores but does not copy onto the iframe, before that iframe loads.
     installBeehiivIframeUtmPassthrough();
 
+    function markReady() {
+      setEmbedReady(true);
+      setEmbedFailed(false);
+    }
+
     function failEmbed() {
       if (embedIsVisible(host)) {
-        setEmbedFailed(false);
+        markReady();
         return;
       }
       setFallbackHref(beehiivSubscribeHref(window.location.search));
@@ -108,7 +116,7 @@ export function SignupForm({
     script.onerror = () => failEmbed();
 
     const observer = new MutationObserver(() => {
-      if (embedIsVisible(host)) setEmbedFailed(false);
+      if (embedIsVisible(host)) markReady();
     });
     observer.observe(host, {
       childList: true,
@@ -128,10 +136,36 @@ export function SignupForm({
     };
   }, []);
 
+  const showPlaceholder = !embedReady || embedFailed;
+
   return (
     <div data-form-location={formLocation} className="signup-slot">
-      <div className={embedFailed ? "signup-slot-box is-fallback" : "signup-slot-box"}>
-        <div ref={hostRef} className="signup-embed" />
+      <div
+        className={
+          embedFailed
+            ? "signup-slot-box is-fallback"
+            : embedReady
+              ? "signup-slot-box is-ready"
+              : "signup-slot-box"
+        }
+      >
+        {showPlaceholder ? (
+          <div className="signup-placeholder">
+            {embedFailed ? (
+              <NoscriptSignupLink href={fallbackHref} label={fallbackLabel} />
+            ) : (
+              <>
+                <p className="signup-placeholder-status">Loading the signup form…</p>
+                <NoscriptSignupLink href={fallbackHref} label={fallbackLabel} />
+              </>
+            )}
+          </div>
+        ) : null}
+        <div
+          ref={hostRef}
+          className={embedReady && !embedFailed ? "signup-embed" : "signup-embed is-pending"}
+          aria-hidden={!embedReady || embedFailed}
+        />
         <noscript>
           <NoscriptSignupLink href={BEEHIIV_SUBSCRIBE_URL} label={fallbackLabel} />
         </noscript>

@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/directory/JsonLd";
 import { IssueArticle } from "@/components/IssueArticle";
+import { issueMetaDescription } from "@/lib/issue-description";
 import { issueDocumentTitle } from "@/lib/issue-title";
 import { getIssue, getIssues } from "@/lib/issues";
-import { pageMetadata } from "@/lib/page-metadata";
+import { issueJsonLd } from "@/lib/schema";
+import { socialMetadata } from "@/lib/seo";
 
 type IssuePageProps = {
   params: Promise<{ slug: string }>;
@@ -19,13 +22,20 @@ export async function generateMetadata({
   const { slug } = await params;
   const issue = getIssue(slug);
   if (!issue) return { title: "Issue" };
-  return pageMetadata({
+  const title = issueDocumentTitle(issue);
+  const description = issueMetaDescription(issue);
+  return {
     // Absolute: the layout template's " · South Bay with Kids" would exceed 65 characters.
-    title: issueDocumentTitle(issue),
-    description: issue.intro,
-    path: issue.href,
-    absoluteTitle: true,
-  });
+    title: { absolute: title },
+    description,
+    alternates: { canonical: issue.href },
+    ...socialMetadata({
+      title,
+      description,
+      path: issue.href,
+      type: "article",
+    }),
+  };
 }
 
 export default async function IssuePage({ params }: IssuePageProps) {
@@ -33,5 +43,10 @@ export default async function IssuePage({ params }: IssuePageProps) {
   const issue = getIssue(slug);
   if (!issue) notFound();
 
-  return <IssueArticle issue={issue} />;
+  return (
+    <>
+      <JsonLd data={issueJsonLd(issue)} />
+      <IssueArticle issue={issue} />
+    </>
+  );
 }

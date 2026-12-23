@@ -63,6 +63,11 @@ export type Listing = {
   searchPhrase: string;
 };
 
+export type CategorySection = {
+  heading: string;
+  paragraphs: readonly string[];
+};
+
 export type DirectoryCategory = {
   name: string;
   slug: string;
@@ -72,6 +77,7 @@ export type DirectoryCategory = {
   listingLabel: string;
   searchPhrase: string;
   intro: readonly string[];
+  sections?: readonly CategorySection[];
   count: number;
 };
 

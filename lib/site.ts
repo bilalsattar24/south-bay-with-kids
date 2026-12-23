@@ -9,6 +9,13 @@ export const HOME_TITLE =
 export const HOME_DESCRIPTION =
   "Kids' events and weekend things to do in Torrance and the South Bay. A free weekly roundup of festivals, outings, and local plans for families nearby.";
 
+/** Visible homepage H1. The header keeps the brand masthead. */
+export const HOME_H1 =
+  "Things to Do with Kids in Torrance & the South Bay (LA)";
+
+export const HOME_INTRO =
+  "Weekend plans for kids in Torrance, Redondo Beach, Manhattan Beach, Hermosa Beach, Palos Verdes, and El Segundo. A free weekly email, in your inbox before the weekend.";
+
 export const SIGNUP_LABEL = "Get the free weekly email";
 
 export const WEEKLY_EMAIL_EYEBROW = "A free weekly email";
