@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { IssueAnnouncement } from "@/components/IssueAnnouncement";
 import { LinkedText } from "@/components/LinkedText";
 import { RelatedBlock } from "@/components/RelatedBlock";
 import { NewsletterSignup } from "@/components/directory/NewsletterSignup";
@@ -11,7 +12,30 @@ import {
   ISSUE_SECTIONS,
   SECTION_LABELS,
   type Issue,
+  type IssueSection,
 } from "@/lib/issues";
+
+function PickSection({
+  section,
+  issue,
+}: {
+  section: IssueSection;
+  issue: Issue;
+}) {
+  const picks = issue.picks.filter((pick) => pick.section === section);
+  return (
+    <section className="mt-12">
+      <h2 className="font-display text-3xl tracking-tight text-ink">
+        {SECTION_LABELS[section]}
+      </h2>
+      <div className="mt-6 space-y-5">
+        {picks.map((pick) => (
+          <PickCard key={`${pick.section}-${pick.url}`} pick={pick} />
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export function IssueArticle({
   issue,
@@ -29,6 +53,11 @@ export function IssueArticle({
   );
   const listings = getDirectory().listings;
   const related = relatedForIssue(issue, listings);
+  const weekendSections = sections.filter((section) => section === "this-weekend");
+  const laterSections = sections.filter((section) => section !== "this-weekend");
+  const announcement = issue.announcement ? (
+    <IssueAnnouncement announcement={issue.announcement} listings={listings} />
+  ) : null;
 
   return (
     <main className="mx-auto max-w-2xl px-5 py-12 sm:px-6 sm:py-16">
@@ -46,21 +75,15 @@ export function IssueArticle({
         ))}
       </div>
 
-      {sections.map((section) => {
-        const picks = issue.picks.filter((pick) => pick.section === section);
-        return (
-          <section key={section} className="mt-12">
-            <h2 className="font-display text-3xl tracking-tight text-ink">
-              {SECTION_LABELS[section]}
-            </h2>
-            <div className="mt-6 space-y-5">
-              {picks.map((pick) => (
-                <PickCard key={`${pick.section}-${pick.url}`} pick={pick} />
-              ))}
-            </div>
-          </section>
-        );
-      })}
+      {weekendSections.map((section) => (
+        <PickSection key={section} section={section} issue={issue} />
+      ))}
+
+      {announcement}
+
+      {laterSections.map((section) => (
+        <PickSection key={section} section={section} issue={issue} />
+      ))}
 
       {footer}
 
@@ -73,6 +96,10 @@ export function IssueArticle({
       <p className="mt-8 text-sm text-ink-soft">
         <Link href="/archive" className="text-clay hover:text-clay-deep">
           All issues
+        </Link>
+        <span aria-hidden="true"> · </span>
+        <Link href="/directory" className="text-clay hover:text-clay-deep">
+          Kid-friendly business directory
         </Link>
       </p>
     </main>

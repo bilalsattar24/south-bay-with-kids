@@ -10,6 +10,11 @@ export function SiteFooter() {
           For parents with kids in the South Bay — Torrance and nearby — plus
           the occasional outing within about an hour&apos;s drive.
         </p>
+        <p className="mt-3 text-sm">
+          <Link href="/directory" className="text-clay hover:text-clay-deep">
+            Browse the South Bay kids directory
+          </Link>
+        </p>
         <nav aria-label="Footer" className="mt-5">
           <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
             {SITE_LINKS.map((link) => (
