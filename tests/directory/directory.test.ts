@@ -143,6 +143,17 @@ describe("directory SEO", () => {
     expect(directory.categories[1].description).toContain("Kids swim lessons South Bay");
   });
 
+  it("starts every listing meta description with a capital letter and natural phrasing", () => {
+    for (const listing of directory.listings) {
+      const description = listingMetaDescription(listing);
+      expect(description[0]).toMatch(/[A-Z]/);
+      expect(description).not.toMatch(/^[a-z]/);
+      expect(description.startsWith(listing.searchPhrase)).toBe(true);
+      expect(description).toContain(`${listing.name} in ${listing.city || "the South Bay"}`);
+      expect(description).not.toMatch(/ in [^.]+: /);
+    }
+  });
+
   it("builds LocalBusiness, ItemList, and BreadcrumbList from real fields", () => {
     const cabrillo = directory.listings.find((listing) => listing.slug === "cabrillo-marine-aquarium");
     const masters = directory.listings.find((listing) => listing.slug === "masters-choice-martial-arts");

@@ -48,11 +48,23 @@ export function categoryMetadata(category: DirectoryCategory): Metadata {
   });
 }
 
+function capitalizeSentence(value: string): string {
+  const trimmed = value.trim();
+  if (!trimmed) return trimmed;
+  return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+}
+
+function endSentence(value: string): string {
+  const trimmed = value.trim();
+  if (!trimmed) return "";
+  return /[.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
+}
+
 export function listingMetaDescription(listing: Listing): string {
-  const place = listing.city ? `in ${listing.city}` : "in the South Bay";
-  const detail = listing.description ? `: ${listing.description}` : ".";
-  const lead = `${listing.searchPhrase}. ${listing.name} ${place}${detail}`;
-  const text = lead.includes(listing.searchPhrase) ? lead : `${listing.searchPhrase}. ${lead}`;
+  const phrase = endSentence(capitalizeSentence(listing.searchPhrase));
+  const place = listing.city || "the South Bay";
+  const summary = listing.description ? ` ${endSentence(listing.description)}` : "";
+  const text = `${phrase} ${listing.name} in ${place}.${summary}`.replace(/\s+/g, " ").trim();
   return truncateAtWord(text, 160);
 }
 
