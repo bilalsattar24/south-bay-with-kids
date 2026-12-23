@@ -52,8 +52,9 @@ body {
   min-height: 291px;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.75rem;
+  padding-top: 0.25rem;
 }
 
 .signup-placeholder-status {
