@@ -50,6 +50,12 @@ export type EventApiFields = {
   last_checked_at?: string;
 };
 
+/** Optional standalone callout rendered after the weekend picks. */
+export type IssueAnnouncement = {
+  heading: string;
+  body: string;
+};
+
 export type Issue = {
   slug: string;
   date: string;
@@ -59,6 +65,7 @@ export type Issue = {
   href: string;
   picks: EventPick[];
   last_checked_at?: string;
+  announcement?: IssueAnnouncement;
 };
 
 const ISSUES_DIR = path.join(process.cwd(), "content", "issues");
@@ -157,6 +164,19 @@ function parseIssueFile(file: string): Issue | null {
   return parseIssueData(raw, file);
 }
 
+/**
+ * Optional `announcement` on an issue. Missing, blank, or incomplete
+ * values are ignored so older issues keep parsing.
+ */
+export function parseAnnouncement(raw: unknown): IssueAnnouncement | undefined {
+  if (!raw || typeof raw !== "object") return undefined;
+  const data = raw as Record<string, unknown>;
+  const heading = asTrimmedString(data.heading);
+  const body = asTrimmedString(data.body);
+  if (!heading || !body) return undefined;
+  return { heading, body };
+}
+
 /** Parses already-loaded issue JSON; `file` is the `yyyy-mm-dd-slug.json` name. */
 export function parseIssueData(raw: unknown, file: string): Issue | null {
   const match = file.match(ISSUE_FILE);
@@ -172,6 +192,7 @@ export function parseIssueData(raw: unknown, file: string): Issue | null {
     .map(parsePick)
     .filter((pick): pick is EventPick => pick !== null);
   const slug = file.replace(/\.json$/, "");
+  const announcement = parseAnnouncement(data.announcement);
 
   return {
     slug,
@@ -182,6 +203,7 @@ export function parseIssueData(raw: unknown, file: string): Issue | null {
     href: `/issues/${slug}`,
     picks,
     last_checked_at: asTrimmedString(data.last_checked_at),
+    ...(announcement ? { announcement } : {}),
   };
 }
 
