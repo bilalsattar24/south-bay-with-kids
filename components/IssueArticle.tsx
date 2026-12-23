@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { LinkedText } from "@/components/LinkedText";
+import { RelatedBlock } from "@/components/RelatedBlock";
 import { NewsletterSignup } from "@/components/directory/NewsletterSignup";
 import { PickCard } from "@/components/PickCard";
 import type { FormLocation } from "@/lib/analytics";
 import { getDirectory } from "@/lib/directory/load";
+import { relatedForIssue } from "@/lib/related";
 import {
   ISSUE_SECTIONS,
   SECTION_LABELS,
@@ -26,6 +28,7 @@ export function IssueArticle({
     issue.picks.some((pick) => pick.section === section),
   );
   const listings = getDirectory().listings;
+  const related = relatedForIssue(issue, listings);
 
   return (
     <main className="mx-auto max-w-2xl px-5 py-12 sm:px-6 sm:py-16">
@@ -60,6 +63,8 @@ export function IssueArticle({
       })}
 
       {footer}
+
+      <RelatedBlock venues={related.venues} guides={related.guides} />
 
       <div className="mt-12">
         <NewsletterSignup formLocation={formLocation} />
