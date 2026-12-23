@@ -41,24 +41,24 @@ export const GUIDES: readonly Guide[] = [
     title: "Summer Camps in Torrance & the South Bay",
     heading: "Summer camps in the South Bay",
     description:
-      "South Bay summer camp starting points from this site's directory: DIG IT, My Gym Torrance, and AdventurePlex, plus Torrance and Manhattan Beach rec pages.",
+      "South Bay summer camp starting points: DIG IT, My Gym Torrance, and AdventurePlex, plus Torrance and Manhattan Beach rec pages.",
     intro: [
-      "This directory does not have a camps category yet. The listings below are the businesses already on the site whose notes mention camps, plus the city recreation pages that weekly issues already use for Torrance and Manhattan Beach.",
-      "Camp weeks, prices, and sign-up windows are not stored here. Check the venue or the city page before you plan around a date.",
+      "If summer camp planning is already on your mind, start here. This guide highlights local South Bay spots and city recreation pages to check ahead of spring registration.",
+      "Each program sets its own weeks, prices, and sign-up windows, so look at the venue or city page before you plan around a date. The links below also lead to related year-round directory categories you can use any time of year.",
     ],
     listingSlugs: ["dig-it", "my-gym-torrance", "adventureplex"],
     venues: [
       {
         listingSlug: "dig-it",
-        note: "The directory listing says DIG IT is a construction-themed indoor playground at Del Amo that hosts parties and camps.",
+        note: "Construction-themed indoor playground at Del Amo that hosts parties and camps.",
       },
       {
         listingSlug: "my-gym-torrance",
-        note: "The directory listing says My Gym Torrance runs kids' fitness classes, camps, and parties.",
+        note: "Kids' fitness classes, camps, and parties in Torrance.",
       },
       {
         listingSlug: "adventureplex",
-        note: "The seed notes for AdventurePlex say the Manhattan Beach facility runs parties, camps, and drop-in play. The public listing describes it as a large indoor/outdoor play facility run by Beach Cities Health District.",
+        note: "Large indoor/outdoor play facility in Manhattan Beach, run by Beach Cities Health District, with parties, camps, and drop-in play.",
       },
     ],
     places: [],
@@ -66,17 +66,17 @@ export const GUIDES: readonly Guide[] = [
       {
         href: "https://torrance.rec.us",
         label: "Torrance recreation registration",
-        note: "Weekly issues send Torrance rec sign-ups to torrance.rec.us, including the December Wilson Park Snow Day pre-registration.",
+        note: "City of Torrance recreation sign-ups, including programs families register for through the year.",
       },
       {
         href: "https://www.manhattanbeach.gov/departments/parks-and-recreation/special-events",
         label: "Manhattan Beach Parks and Recreation",
-        note: "Past issues use the city's Parks and Recreation pages for Manhattan Beach family events.",
+        note: "The city's Parks and Recreation pages for Manhattan Beach family programs and events.",
       },
       {
         href: "/directory/gymnastics-tumbling-and-kids-fitness",
         label: "Kids gymnastics in Torrance",
-        note: "The gymnastics category page tells parents to ask whether camp weeks use the same coaches as the school-year program.",
+        note: "Year-round gymnastics and kids' fitness listings in Torrance, including My Gym Torrance.",
       },
       {
         href: "/directory/indoor-playgrounds-and-play-spaces",
@@ -85,7 +85,7 @@ export const GUIDES: readonly Guide[] = [
       },
     ],
     closing: [
-      "When a camp or rec week is actually on the calendar, it shows up in the weekly email and on the latest weekend page.",
+      "When a camp or rec week is on the calendar, it shows up in the weekly email and on the latest weekend page.",
     ],
   },
   {
@@ -94,10 +94,10 @@ export const GUIDES: readonly Guide[] = [
     title: "Free Things to Do with Kids in the South Bay",
     heading: "Free things to do with kids",
     description:
-      "Free South Bay outings already covered here: Cabrillo Marine Aquarium, Madrona Marsh, library storytimes, Wilson Park trains, and the beach piers.",
+      "Free South Bay outings for kids: Cabrillo Marine Aquarium, Madrona Marsh, library storytimes, Wilson Park trains, and the beach piers.",
     intro: [
-      "These are free or donation-based places that already show up in the directory or in past weekly issues. Parking is separate, and a few aquarium visits ask for a suggested donation that is not required.",
-      "One-off festivals come and go. The latest weekend page is the place for what is free this week.",
+      "Looking for a low-cost outing around the South Bay? These free and donation-based places are easy to come back to. Parking is separate, and a few aquarium visits ask for a suggested donation that is not required.",
+      "Festivals come and go. For what is free this week, check the latest weekend page.",
     ],
     listingSlugs: [
       "cabrillo-marine-aquarium",
@@ -106,11 +106,11 @@ export const GUIDES: readonly Guide[] = [
     venues: [
       {
         listingSlug: "cabrillo-marine-aquarium",
-        note: "The directory lists Cabrillo Marine Aquarium as a free City of LA aquarium at Cabrillo Beach. Issues note a suggested donation of $10 adult / $5 child that is not required, and Cabrillo Beach parking of $3/hour up to $9 a day.",
+        note: "A free City of LA aquarium at Cabrillo Beach. A suggested donation of $10 adult / $5 child is not required, and Cabrillo Beach parking is $3/hour up to $9 a day.",
       },
       {
         listingSlug: "madrona-marsh-preserve-and-nature-center",
-        note: "The directory lists Madrona Marsh as a free nature preserve with kids' programs in Torrance. Friday Fun and nature walks at the Nature Center appear throughout the archive.",
+        note: "A free nature preserve with kids' programs in Torrance, including Friday Fun and nature walks at the Nature Center.",
       },
     ],
     places: [
@@ -118,39 +118,39 @@ export const GUIDES: readonly Guide[] = [
         name: "Hermosa Beach Library",
         city: "Hermosa Beach",
         address: "550 Pier Avenue",
-        note: "Past issues list free storytimes and kids' programs here, including Smarty Pants Storytime.",
+        note: "Free storytimes and kids' programs here, including Smarty Pants Storytime.",
         source: "Weekly issues, including August 22 and August 28, 2026.",
       },
       {
         name: "Manhattan Beach Library",
         city: "Manhattan Beach",
         address: "1320 Highland Ave",
-        note: "Issues list free library programs here, including Saturday Storytime and the Noon Year's Eve party for ages 2–12 with a parent or caregiver.",
+        note: "Free library programs here, including Saturday Storytime and the Noon Year's Eve party for ages 2–12 with a parent or caregiver.",
         source: "September 4 and December 16, 2026 issues.",
       },
       {
         name: "North Torrance Library",
         city: "Torrance",
-        note: "Family Storytime at North Torrance Library appears in the September issues as a free kids' program.",
+        note: "Family Storytime at North Torrance Library is a free kids' program.",
         source: "September 11 and September 18, 2026 issues.",
       },
       {
         name: "Wilson Park",
         city: "Torrance",
         address: "2200 Crenshaw Blvd",
-        note: "The December 16 issue says the Southern California Live Steamers offer free rides on regular run days. Holiday train tickets are a separate paid event.",
+        note: "The Southern California Live Steamers offer free rides on regular run days. Holiday train tickets are a separate paid event.",
         source: "December 16, 2026 issue.",
       },
       {
         name: "Manhattan Beach Pier",
         city: "Manhattan Beach",
-        note: "The pier shows up as a free place to walk, watch, or catch a city event. The December fireworks listing is free to watch.",
+        note: "A free place to walk, watch, or catch a city event. The December fireworks are free to watch.",
         source: "Past issues, including December 9, 2026.",
       },
       {
         name: "Hermosa Beach Pier",
         city: "Hermosa Beach",
-        note: "Issues use the pier, the sand south of the pier, and Pier Plaza as free gathering spots.",
+        note: "The pier, the sand south of the pier, and Pier Plaza are free gathering spots.",
         source: "Past issues, including September 11 and December 2, 2026.",
       },
     ],
@@ -158,16 +158,16 @@ export const GUIDES: readonly Guide[] = [
       {
         href: "/this-weekend",
         label: "This weekend's roundup",
-        note: "The current issue's free-this-week cards.",
+        note: "This week's free outings, with parking and cost on each card.",
       },
       {
         href: "/directory/museums-aquariums-and-attractions",
         label: "Museums and aquariums",
-        note: "Cabrillo and Madrona Marsh sit with the other family attractions in the directory.",
+        note: "Cabrillo, Madrona Marsh, and other family attractions around the South Bay.",
       },
     ],
     closing: [
-      "If a card says parking is unknown, this guide leaves it unknown too.",
+      "If a place does not list parking details, check with the venue before you go.",
     ],
   },
   {
@@ -176,10 +176,10 @@ export const GUIDES: readonly Guide[] = [
     title: "Rainy Day Indoor Play in the South Bay",
     heading: "Rainy-day indoor play",
     description:
-      "Indoor playgrounds and indoor stops from the South Bay directory: Del Amo play spaces, beach-city gyms, Cabrillo aquarium, and the flight museum.",
+      "Indoor playgrounds and indoor stops around the South Bay: Del Amo play spaces, beach-city gyms, Cabrillo aquarium, and the flight museum.",
     intro: [
-      "The directory's indoor playgrounds are the rainy-day list South Bay parents actually search. Hours below appear only when the listing has verified hours. Everyone else: check the venue before you drive over.",
-      "A few museums and the free aquarium also work when the beach is wet. Those listings are in the directory too.",
+      "When the beach is wet, indoor playgrounds around Torrance and the South Bay are an easy backup. Hours appear below when a listing includes them. Otherwise, check the venue before you drive over.",
+      "A few museums and the free aquarium also make a good rainy-day stop.",
     ],
     listingSlugs: [
       "dig-it",
@@ -237,7 +237,7 @@ export const GUIDES: readonly Guide[] = [
       },
       {
         listingSlug: "battleship-iowa-museum",
-        note: "Ticketed battleship museum on the LA Waterfront. The listing does not publish a ticket price.",
+        note: "Ticketed battleship museum on the LA Waterfront. Check current ticket prices with the museum.",
       },
     ],
     places: [
@@ -259,7 +259,7 @@ export const GUIDES: readonly Guide[] = [
         name: "Redondo Beach Main Library",
         city: "Redondo Beach",
         address: "303 N Pacific Coast Hwy",
-        note: "The October issues list a free indoor Halloween carnival for kids and teens at the library.",
+        note: "The library has hosted a free indoor Halloween carnival for kids and teens.",
         source: "October 21 and October 23, 2026 issues.",
       },
     ],
@@ -267,16 +267,16 @@ export const GUIDES: readonly Guide[] = [
       {
         href: "/directory/indoor-playgrounds-and-play-spaces",
         label: "All indoor playgrounds",
-        note: "The directory category with every current indoor play listing.",
+        note: "Every current indoor play listing around Torrance and the South Bay.",
       },
       {
         href: "/guides/free-things-to-do-with-kids-south-bay",
         label: "Free things to do with kids",
-        note: "Cabrillo and the library programs also sit on the free guide.",
+        note: "Cabrillo and the library programs are also on the free-things guide.",
       },
     ],
     closing: [
-      "Saturday mornings fill the Del Amo play spaces. The indoor playgrounds category page says to check the age limit and whether drop-in play is separate from party hours.",
+      "Saturday mornings fill the Del Amo play spaces. Check the age limit and whether drop-in play is separate from party hours.",
     ],
   },
 ];
