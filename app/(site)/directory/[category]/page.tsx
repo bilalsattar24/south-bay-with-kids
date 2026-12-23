@@ -9,6 +9,7 @@ import { listingsForCategory, orderedCategoryListings } from "@/lib/directory/bu
 import { getDirectory } from "@/lib/directory/load";
 import { categoryJsonLd } from "@/lib/directory/schema";
 import { categoryCrumbs, categoryMetadata } from "@/lib/directory/seo";
+import { slugify } from "@/lib/directory/text";
 
 type CategoryPageProps = {
   params: Promise<{ category: string }>;
@@ -63,6 +64,25 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           Get featured.
         </Link>
       </p>
+
+      {(category.sections ?? []).map((section) => {
+        const headingId = slugify(section.heading);
+        return (
+          <section key={section.heading} className="mt-10" aria-labelledby={headingId}>
+            <h2
+              id={headingId}
+              className="font-display text-3xl tracking-tight text-ink"
+            >
+              {section.heading}
+            </h2>
+            <div className="mt-4 space-y-4 text-lg leading-relaxed text-ink-soft">
+              {section.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </section>
+        );
+      })}
 
       {lists.featured.length > 0 ? (
         <section className="mt-10" aria-labelledby="featured-listings">
