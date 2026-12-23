@@ -19,7 +19,7 @@ export function RelatedBlock({
         Related guides & venues
       </h2>
       <p className="mt-3 leading-relaxed text-ink-soft">
-        A short list from this issue, not every place we have ever mentioned.
+        Places and guides from this roundup.
       </p>
       {guides.length > 0 ? (
         <ul className="mt-5 space-y-2">
