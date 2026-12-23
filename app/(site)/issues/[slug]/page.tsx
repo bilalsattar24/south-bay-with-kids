@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/directory/JsonLd";
 import { NewsletterSignup } from "@/components/directory/NewsletterSignup";
 import { PickCard } from "@/components/PickCard";
+import { issueMetaDescription } from "@/lib/issue-description";
 import { issueDocumentTitle } from "@/lib/issue-title";
+import { issueJsonLd } from "@/lib/schema";
 import {
   getIssue,
   getIssues,
   ISSUE_SECTIONS,
   SECTION_LABELS,
 } from "@/lib/issues";
+import { socialMetadata } from "@/lib/seo";
 
 type IssuePageProps = {
   params: Promise<{ slug: string }>;
@@ -25,11 +29,19 @@ export async function generateMetadata({
   const { slug } = await params;
   const issue = getIssue(slug);
   if (!issue) return { title: "Issue" };
+  const title = issueDocumentTitle(issue);
+  const description = issueMetaDescription(issue);
   return {
     // Absolute: the layout template's " · South Bay with Kids" would exceed 65 characters.
-    title: { absolute: issueDocumentTitle(issue) },
-    description: issue.intro,
+    title: { absolute: title },
+    description,
     alternates: { canonical: issue.href },
+    ...socialMetadata({
+      title,
+      description,
+      path: issue.href,
+      type: "article",
+    }),
   };
 }
 
@@ -44,6 +56,7 @@ export default async function IssuePage({ params }: IssuePageProps) {
 
   return (
     <main className="mx-auto max-w-2xl px-5 py-12 sm:px-6 sm:py-16">
+      <JsonLd data={issueJsonLd(issue)} />
       <p className="text-sm font-medium tracking-wide text-clay">
         {issue.dateLabel}
       </p>

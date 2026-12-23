@@ -39,11 +39,41 @@ body {
 }
 
 .signup-slot-box {
+  position: relative;
   min-height: 291px;
 }
 
 .signup-embed {
   width: 100%;
+}
+
+.signup-placeholder {
+  display: flex;
+  min-height: 291px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+}
+
+.signup-placeholder-status {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 0.95rem;
+}
+
+/* Keep the iframe loading in the reserved box without showing an empty gap. */
+.signup-embed.is-pending {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.signup-slot-box.is-ready .signup-placeholder {
+  display: none;
 }
 
 /* The slot reserves the form's height. Drop that once the embed has failed,
@@ -54,6 +84,10 @@ body {
   overflow: visible;
 }
 
+.signup-slot-box.is-fallback .signup-placeholder {
+  min-height: 0;
+}
+
 @container (max-width: 459px) {
   .signup-slot-box {
     height: calc(291px * 100cqi / 460px);
@@ -61,9 +95,18 @@ body {
     overflow: hidden;
   }
 
+  .signup-placeholder {
+    min-height: calc(291px * 100cqi / 460px);
+  }
+
   .signup-embed {
     width: 460px;
     transform: scale(calc(100cqi / 460px));
     transform-origin: top left;
+  }
+
+  .signup-slot-box.is-fallback {
+    height: auto;
+    overflow: visible;
   }
 }

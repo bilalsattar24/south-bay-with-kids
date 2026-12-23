@@ -1,11 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/directory/JsonLd";
 import { getIssues } from "@/lib/issues";
+import { archiveJsonLd } from "@/lib/schema";
+import { socialMetadata } from "@/lib/seo";
+
+const ARCHIVE_TITLE = "Archive";
+const ARCHIVE_DESCRIPTION =
+  "Past issues of the free weekly email from South Bay with Kids.";
 
 export const metadata: Metadata = {
-  title: "Archive",
-  description: "Past issues of the free weekly email from South Bay with Kids.",
+  title: ARCHIVE_TITLE,
+  description: ARCHIVE_DESCRIPTION,
   alternates: { canonical: "/archive" },
+  ...socialMetadata({
+    title: `${ARCHIVE_TITLE} · South Bay with Kids`,
+    description: ARCHIVE_DESCRIPTION,
+    path: "/archive",
+  }),
 };
 
 export default function ArchivePage() {
@@ -13,6 +25,7 @@ export default function ArchivePage() {
 
   return (
     <main className="mx-auto max-w-2xl px-5 py-12 sm:px-6 sm:py-16">
+      <JsonLd data={archiveJsonLd(issues)} />
       <p className="text-sm font-medium tracking-wide text-clay">Archive</p>
       <h1 className="mt-3 font-display text-4xl tracking-tight text-ink">
         Past issues
