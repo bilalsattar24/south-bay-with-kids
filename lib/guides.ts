@@ -201,7 +201,7 @@ export const GUIDES: readonly Guide[] = [
       },
       {
         listingSlug: "jumpify",
-        note: "Trampoline park at Del Amo Fashion Center. Directory hours: Mon-Sat 10am-8pm, Sun 11am-7pm.",
+        note: "Trampoline park at Del Amo Fashion Center.",
       },
       {
         listingSlug: "zoomizoomi-kids-club",
@@ -221,7 +221,7 @@ export const GUIDES: readonly Guide[] = [
       },
       {
         listingSlug: "south-play",
-        note: "Indoor playground in Redondo Beach. Directory hours: Tue-Fri 10am-3pm day play; Sat-Sun private parties.",
+        note: "Indoor playground in Redondo Beach.",
       },
       {
         listingSlug: "adventureplex",

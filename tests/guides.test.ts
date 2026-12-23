@@ -36,10 +36,8 @@ describe("evergreen guides", () => {
     expect(southPlay?.hours).toBe("Tue-Fri 10am-3pm day play; Sat-Sun private parties");
 
     const rainy = guideBySlug("rainy-day-indoor-play-south-bay");
-    const jumpifyNote = rainy?.venues.find((venue) => venue.listingSlug === "jumpify")?.note;
-    const southPlayNote = rainy?.venues.find((venue) => venue.listingSlug === "south-play")?.note;
-    expect(jumpifyNote).toContain(jumpify?.hours);
-    expect(southPlayNote).toContain(southPlay?.hours);
+    expect(rainy?.listingSlugs).toContain("jumpify");
+    expect(rainy?.listingSlugs).toContain("south-play");
 
     for (const listing of directory.listings) {
       if (listing.hours) continue;
