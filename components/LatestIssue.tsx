@@ -46,10 +46,10 @@ export function LatestIssue() {
           ) : null}
           <p className="mt-4">
             <Link
-              href={latest.href}
+              href="/this-weekend"
               className="inline-flex min-h-11 items-center text-sm font-medium text-clay hover:text-clay-deep"
             >
-              Read the issue
+              Read this weekend
             </Link>
           </p>
         </article>

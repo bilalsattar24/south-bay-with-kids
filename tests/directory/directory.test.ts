@@ -269,6 +269,15 @@ describe("sitemap", () => {
     expect(urls).toContain("https://www.southbaywithkids.com/directory");
     expect(urls).toContain("https://www.southbaywithkids.com/subscribe");
     expect(urls).toContain("https://www.southbaywithkids.com/get-featured");
+    expect(urls).toContain("https://www.southbaywithkids.com/this-weekend");
+    expect(urls).toContain("https://www.southbaywithkids.com/guides");
+    expect(urls).toContain("https://www.southbaywithkids.com/guides/summer-camps-south-bay");
+    expect(urls).toContain(
+      "https://www.southbaywithkids.com/guides/free-things-to-do-with-kids-south-bay",
+    );
+    expect(urls).toContain(
+      "https://www.southbaywithkids.com/guides/rainy-day-indoor-play-south-bay",
+    );
     for (const category of directory.categories) {
       expect(urls).toContain(`https://www.southbaywithkids.com/directory/${category.slug}`);
     }
@@ -289,6 +298,9 @@ describe("analytics events", () => {
       "directory_category",
       "directory_listing",
       "subscribe",
+      "this_weekend",
+      "guides_index",
+      "guide",
     ]);
     expect(signUpParams("directory_listing")).toEqual({
       method: "beehiiv",

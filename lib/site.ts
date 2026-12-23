@@ -35,7 +35,9 @@ export const WEEKLY_EMAIL_FINE_PRINT =
 
 export const SITE_LINKS = [
   { href: "/", label: "Home" },
+  { href: "/this-weekend", label: "This weekend" },
   { href: "/directory", label: "Directory" },
+  { href: "/guides", label: "Guides" },
   { href: "/archive", label: "Archive" },
   { href: "/about", label: "About" },
 ] as const;
