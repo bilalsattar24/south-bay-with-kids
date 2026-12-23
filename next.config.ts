@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
     "/directory/[category]": ["./data/directory/**/*"],
     "/directory/[category]/[business]": ["./data/directory/**/*"],
     "/issues/[slug]": ["./data/directory/**/*"],
+    "/this-weekend": ["./data/directory/**/*"],
   },
 };
 
