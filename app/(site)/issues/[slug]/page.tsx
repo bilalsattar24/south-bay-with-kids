@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/directory/JsonLd";
 import { NewsletterSignup } from "@/components/directory/NewsletterSignup";
 import { PickCard } from "@/components/PickCard";
+import { issueMetaDescription } from "@/lib/issue-description";
 import { issueDocumentTitle } from "@/lib/issue-title";
 import { issueJsonLd } from "@/lib/schema";
 import {
@@ -29,14 +30,15 @@ export async function generateMetadata({
   const issue = getIssue(slug);
   if (!issue) return { title: "Issue" };
   const title = issueDocumentTitle(issue);
+  const description = issueMetaDescription(issue);
   return {
     // Absolute: the layout template's " · South Bay with Kids" would exceed 65 characters.
     title: { absolute: title },
-    description: issue.intro,
+    description,
     alternates: { canonical: issue.href },
     ...socialMetadata({
       title,
-      description: issue.intro,
+      description,
       path: issue.href,
       type: "article",
     }),

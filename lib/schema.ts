@@ -1,3 +1,4 @@
+import { issueMetaDescription } from "@/lib/issue-description";
 import type { Issue } from "@/lib/issues";
 import { absoluteUrl, HOME_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -111,7 +112,7 @@ export function issueJsonLd(issue: Issue) {
       {
         "@type": "Article",
         headline: issue.title,
-        description: issue.intro,
+        description: issueMetaDescription(issue),
         datePublished: issue.date,
         dateModified: issue.last_checked_at ?? issue.date,
         mainEntityOfPage: absoluteUrl(issue.href),
