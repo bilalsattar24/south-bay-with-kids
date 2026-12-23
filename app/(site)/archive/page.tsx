@@ -20,8 +20,17 @@ export default function ArchivePage() {
       <p className="mt-4 text-lg leading-relaxed text-ink-soft">
         {issues.length === 0
           ? "Issues will show up here once the first email goes out."
-          : "Newest first. Each issue is the full email, with the event cards."}
+          : "Newest first. Each dated issue is the full email, with the event cards."}
       </p>
+      {issues.length > 0 ? (
+        <p className="mt-3 text-ink-soft">
+          The current weekend also stays on{" "}
+          <Link href="/this-weekend" className="text-clay hover:text-clay-deep">
+            this weekend
+          </Link>
+          .
+        </p>
+      ) : null}
 
       {issues.length === 0 ? (
         <div className="mt-10 rounded-2xl border border-dashed border-line bg-paper-deep/50 px-5 py-10">

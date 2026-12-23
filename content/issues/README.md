@@ -1,6 +1,6 @@
 # Issues
 
-Issues live here as JSON. The homepage, `/archive`, and `/issues/[slug]` read this folder. Markdown files (including this README) are not issues.
+Issues live here as JSON. The homepage, `/this-weekend`, `/archive`, and `/issues/[slug]` read this folder. `/this-weekend` always shows the latest issue. Markdown files (including this README) are not issues.
 
 Filename:
 

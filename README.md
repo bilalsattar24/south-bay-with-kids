@@ -21,7 +21,9 @@ npm run build
 
 Import this folder as a new Vercel project. Next.js is detected automatically.
 
-Issues live in content/issues/ as yyyy-mm-dd-slug.json. The homepage, /archive, and /issues/[slug] read that folder. Markdown files there (including the README) are not issues.
+Issues live in content/issues/ as yyyy-mm-dd-slug.json. The homepage, /this-weekend, /archive, and /issues/[slug] read that folder. `/this-weekend` always shows the latest issue. Markdown files there (including the README) are not issues.
+
+Evergreen guides live at `/guides`.
 
 ## Ad landing page
 

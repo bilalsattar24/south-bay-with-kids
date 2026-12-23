@@ -12,7 +12,7 @@ export function SiteHeader() {
           South Bay with Kids
         </Link>
         <nav aria-label="Primary">
-          <ul className="flex items-center gap-0.5 sm:gap-1">
+          <ul className="flex flex-wrap items-center gap-0.5 sm:gap-1">
             {SITE_LINKS.map((link) => (
               <li key={link.href}>
                 <Link
