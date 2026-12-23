@@ -12,12 +12,12 @@ export function SiteHeader() {
           South Bay with Kids
         </Link>
         <nav aria-label="Primary">
-          <ul className="flex flex-wrap items-center gap-x-0.5 gap-y-0 lg:flex-nowrap lg:gap-x-1">
+          <ul className="grid grid-cols-3 sm:flex sm:flex-nowrap sm:items-center sm:gap-x-1 lg:gap-x-1">
             {SITE_LINKS.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="inline-flex min-h-11 items-center whitespace-nowrap px-2 text-sm text-ink-soft hover:text-ink lg:px-2.5"
+                  className="inline-flex min-h-11 w-full items-center whitespace-nowrap px-2 text-sm text-ink-soft hover:text-ink sm:w-auto lg:px-2.5"
                 >
                   {link.label}
                 </Link>
