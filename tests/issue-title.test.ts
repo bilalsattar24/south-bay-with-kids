@@ -167,6 +167,7 @@ describe("published issues", () => {
     "2026-12-02-boat-parade-snow-sledding-hermosa-menorah": `${PREFERRED}, Dec 5${EN_DASH}6`,
     "2026-12-09-king-harbor-boats-snow-day-fireworks": `${PREFERRED}, Dec 12${EN_DASH}13`,
     "2026-12-16-holiday-lights-train-snow-tinker-bell": `${PREFERRED}, Dec 19${EN_DASH}20`,
+    "2026-12-23-last-snow-night-christmas-skating-noon-years-eve": `${PREFERRED}, Dec 26${EN_DASH}27`,
   };
 
   it("titles every issue for its own weekend and keeps \"the\"", () => {
