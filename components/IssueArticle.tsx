@@ -3,6 +3,7 @@ import Link from "next/link";
 import { LinkedText } from "@/components/LinkedText";
 import { NewsletterSignup } from "@/components/directory/NewsletterSignup";
 import { PickCard } from "@/components/PickCard";
+import type { FormLocation } from "@/lib/analytics";
 import { getDirectory } from "@/lib/directory/load";
 import {
   ISSUE_SECTIONS,
@@ -14,10 +15,12 @@ export function IssueArticle({
   issue,
   eyebrow,
   footer,
+  formLocation = "issue",
 }: {
   issue: Issue;
   eyebrow?: string;
   footer?: ReactNode;
+  formLocation?: FormLocation;
 }) {
   const sections = ISSUE_SECTIONS.filter((section) =>
     issue.picks.some((pick) => pick.section === section),
@@ -59,7 +62,7 @@ export function IssueArticle({
       {footer}
 
       <div className="mt-12">
-        <NewsletterSignup formLocation="issue" />
+        <NewsletterSignup formLocation={formLocation} />
       </div>
 
       <p className="mt-8 text-sm text-ink-soft">

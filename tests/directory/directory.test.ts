@@ -226,6 +226,9 @@ describe("analytics events", () => {
       "directory_category",
       "directory_listing",
       "subscribe",
+      "this_weekend",
+      "guides_index",
+      "guide",
     ]);
     expect(signUpParams("directory_listing")).toEqual({
       method: "beehiiv",

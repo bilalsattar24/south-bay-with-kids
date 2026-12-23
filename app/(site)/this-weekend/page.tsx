@@ -49,6 +49,7 @@ export default function ThisWeekendPage() {
   return (
     <IssueArticle
       issue={latest}
+      formLocation="this_weekend"
       eyebrow={`This weekend · ${latest.dateLabel}`}
       footer={
         <p className="mt-10 text-sm leading-relaxed text-ink-soft">
