@@ -12,6 +12,8 @@ Example: `2026-08-22-last-rpv-concert-sunday-book-festival.json`
 
 Required fields: `date`, `title`, `intro`, `picks`.
 
+Optional field: `announcement` — a short standalone callout with `heading` and `body` (plain text; blank lines split paragraphs). When present, the issue page shows it after the This weekend picks. Bare `southbaywithkids.com/directory` in the body becomes a link to `/directory`. Omit it on issues that do not need a callout.
+
 Each pick needs `name`, `url` (official page only), `section`, and `family_of_4_estimate` (`number` or `null`). Optional rows — `when`, `city`, `address`, `cost_math`, `cost_kind`, `parking`, `food`, `why`, `age_gate` — are omitted on the public page when blank.
 
 `section` is one of: `this-weekend`, `coming-up`, `free-this-week`, `watch`.
