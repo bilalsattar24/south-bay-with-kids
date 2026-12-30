@@ -55,4 +55,40 @@ describe("evergreen guides", () => {
     expect(listingBySlug.get("my-gym-torrance")?.description).toMatch(/camps/i);
     expect(listingBySlug.get("adventureplex")?.notes).toMatch(/camps/i);
   });
+
+  it("talks to South Bay parents instead of reading like internal notes", () => {
+    const camps = guideBySlug("summer-camps-south-bay");
+    const intro = camps?.intro.join(" ") ?? "";
+    expect(intro).toMatch(/South Bay/i);
+    expect(intro).toMatch(/spring registration/i);
+    expect(intro).toMatch(/year-round directory categories/i);
+    expect(intro).not.toMatch(/does not have a camps category/i);
+    expect(intro).not.toMatch(/not stored here/i);
+
+    const banned = [
+      "does not have a camps category",
+      "not stored here",
+      "directory listing says",
+      "seed notes",
+      "already show up in the directory",
+      "verified hours",
+      "leaves it unknown",
+      "the listing does not publish",
+    ];
+    for (const guide of GUIDES) {
+      const text = [
+        guide.description,
+        ...guide.intro,
+        ...guide.venues.map((venue) => venue.note),
+        ...guide.places.map((place) => place.note),
+        ...guide.links.map((link) => link.note),
+        ...guide.closing,
+      ]
+        .join(" ")
+        .toLowerCase();
+      for (const phrase of banned) {
+        expect(text, `${guide.slug}: ${phrase}`).not.toContain(phrase);
+      }
+    }
+  });
 });
