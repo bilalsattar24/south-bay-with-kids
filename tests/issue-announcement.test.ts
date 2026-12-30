@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { getIssue, getIssues, parseIssueData } from "@/lib/issues";
 
 const DEC_23_SLUG = "2026-12-23-last-snow-night-christmas-skating-noon-years-eve";
+const DEC_30_SLUG = "2026-12-30-noon-year-floats-last-glow-nights";
+const ANNOUNCEMENT_SLUGS = new Set([DEC_23_SLUG, DEC_30_SLUG]);
 
 describe("issue announcement", () => {
   it("keeps every existing issue parseable, with announcement optional", () => {
@@ -10,7 +12,7 @@ describe("issue announcement", () => {
     for (const issue of issues) {
       expect(issue.title).toBeTruthy();
       expect(issue.picks.length).toBeGreaterThan(0);
-      if (issue.slug !== DEC_23_SLUG) {
+      if (!ANNOUNCEMENT_SLUGS.has(issue.slug)) {
         expect(issue.announcement).toBeUndefined();
       }
     }
